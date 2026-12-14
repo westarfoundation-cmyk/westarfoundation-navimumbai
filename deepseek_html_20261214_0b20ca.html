@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WE STAR FOUNDATION | Navi Mumbai</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; color: #1e2a5a; line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+    :root { --royal-blue: #0b2b5c; --deep-blue: #071e3d; --gold: #d4af37; --soft-gold: #f3e5ab; --orange: #e67e22; --light-bg: #f9fbfd; --white: #ffffff; --shadow: 0 15px 30px rgba(0,0,0,0.05); --danger: #e74c3c; --success: #27ae60; --warning: #f39c12; --info: #3498db; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 30px; }
+
+    /* HEADER */
+    .top-bar { background: var(--royal-blue); color: white; padding: 8px 0; font-size: 0.9rem; }
+    .top-bar .container { display: flex; justify-content: space-between; align-items: center; }
+    .top-bar i { color: var(--gold); margin-right: 8px; }
+    .top-bar a { color: white; text-decoration: none; margin-left: 20px; }
+    .navbar { background: var(--white); box-shadow: 0 5px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; padding: 12px 0; }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-image { height: 70px; width: auto; max-width: 80px; object-fit: contain; border-radius: 8px; }
+    .logo-text h1 { font-size: 1.7rem; color: var(--royal-blue); font-weight: 800; line-height: 1.2; }
+    .logo-text .tagline { font-size: 0.75rem; letter-spacing: 2px; color: var(--orange); font-weight: 600; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--royal-blue); font-weight: 500; font-size: 0.95rem; }
+    .nav-buttons { display: flex; gap: 12px; align-items: center; }
+    .btn { padding: 10px 24px; border-radius: 40px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; font-size: 0.9rem; cursor: pointer; border: none; }
+    .btn-gold { background: var(--gold); color: var(--royal-blue); border: 2px solid var(--gold); font-weight: 700; }
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+
+    /* HERO */
+    .hero-section { position: relative; width: 100%; height: 550px; overflow: hidden; background: #000; }
+    .hero-slideshow { width: 100%; height: 100%; position: relative; }
+    .hero-slideshow .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; }
+    .hero-slideshow .slide.active { opacity: 1; z-index: 2; }
+    .hero-slideshow .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-slideshow .slide .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(7,30,61,0.8), rgba(11,43,92,0.85)); }
+    .hero-slideshow .slide .content { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; padding: 20px; }
+    .hero-slideshow .slide .content h1 { font-size: 4rem; font-weight: 800; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+    .hero-slideshow .slide .content h2 { font-size: 2rem; font-weight: 500; color: var(--soft-gold); margin: 15px 0; }
+    .hero-slideshow .slide .content .subhead { font-size: 1.2rem; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding: 15px 0; max-width: 800px; margin: 10px auto; }
+    .hero-slideshow .slide .content .desc { font-size: 1.1rem; max-width: 700px; margin: 20px auto; }
+    .hero-slideshow .slide .content .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+    .hero-slideshow .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(0,0,0,0.4); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
+    .hero-slideshow .nav-btn:hover { background: var(--gold); color: var(--royal-blue); }
+    .hero-slideshow .nav-btn.prev { left: 20px; }
+    .hero-slideshow .nav-btn.next { right: 20px; }
+    .hero-dots { position: absolute; bottom: 20px; left: 0; width: 100%; text-align: center; z-index: 10; }
+    .hero-dots .dot { display: inline-block; width: 14px; height: 14px; margin: 0 6px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: 0.3s; }
+    .hero-dots .dot.active { background: var(--gold); transform: scale(1.2); }
+
+    /* SECTIONS */
+    section { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 55px; }
+    .section-title h2 { font-size: 2.8rem; color: var(--royal-blue); display: inline-block; border-bottom: 4px solid var(--gold); padding-bottom: 12px; }
+    .section-title p { color: #555; margin-top: 15px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .about-text p { margin-bottom: 20px; }
+    .about-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); border: 6px solid var(--soft-gold); }
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .mv-card { background: var(--white); border-radius: 25px; padding: 45px 35px; box-shadow: var(--shadow); border-left: 10px solid var(--gold); }
+    .mv-card i { font-size: 3rem; color: var(--orange); margin-bottom: 20px; }
+    .mv-card h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--royal-blue); }
+
+    /* SERVICES */
+    .services-grid { display:block; overflow:hidden; position:relative; width:100%; }
+    .services-track { display:flex; gap:22px; width:max-content; animation: servicesTicker 22s linear infinite; padding:8px 0 22px; }
+    .services-grid:hover .services-track { animation-play-state:paused; }
+    .services-track .service-card { flex:0 0 270px; width:270px; min-height:275px; }
+    .service-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); border-bottom: 5px solid var(--gold); }
+    .service-card .service-photo { width:100%; height:155px; object-fit:cover; display:block; }
+    .service-card .content { padding:16px 14px; text-align:center; }
+    .service-card .content i { font-size:1.5rem; color: var(--orange); }
+    .service-card h4 { font-size: 1.2rem; color: var(--royal-blue); }
+    @keyframes servicesTicker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .services-track { animation-duration:60s; } }
+
+    /* EVENTS */
+    .events-section { background: var(--light-bg); }
+    .events-filter-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 35px; flex-wrap: wrap; }
+    .events-filter-tab { padding: 8px 20px; border-radius: 30px; border: 2px solid var(--royal-blue); background: transparent; color: var(--royal-blue); font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+    .events-filter-tab.active { background: var(--royal-blue); color: white; }
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+    .event-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; cursor: pointer; border-bottom: 5px solid var(--gold); display: flex; flex-direction: column; }
+    .event-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .event-card .event-cover { position: relative; height: 200px; background: var(--soft-gold); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .event-card .event-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .event-card .event-cover .status-badge { position: absolute; top: 12px; left: 12px; padding: 4px 14px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: white; }
+    .event-card .event-cover .status-badge.upcoming { background: var(--info); }
+    .event-card .event-cover .status-badge.ongoing { background: var(--success); }
+    .event-card .event-cover .status-badge.completed { background: #6c757d; }
+    .event-card .event-cover .category-badge { position: absolute; top: 12px; right: 12px; padding: 4px 14px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: var(--gold); color: var(--royal-blue); }
+    .event-card .event-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .event-card .event-info h4 { color: var(--royal-blue); font-size: 1.2rem; margin-bottom: 10px; }
+    .event-card .event-meta { font-size: 0.82rem; color: #666; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .event-card .event-meta i { color: var(--orange); margin-right: 4px; }
+    .event-card .event-info p { font-size: 0.9rem; color: #555; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+    .event-card .event-info .view-more-btn { background: var(--royal-blue); color: white; padding: 10px; border-radius: 30px; border: none; cursor: pointer; font-weight: 600; font-size: 0.85rem; width: 100%; transition: 0.2s; }
+    .event-card .event-info .view-more-btn:hover { background: var(--gold); color: var(--royal-blue); }
+
+    /* MORE PAGE */
+    .more-page-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 3000; overflow-y: auto; }
+    .more-page-overlay.active { display: block; }
+    .more-page-header { background: var(--royal-blue); color: white; padding: 20px 0; position: sticky; top: 0; z-index: 10; }
+    .more-page-header .container { display: flex; justify-content: space-between; align-items: center; }
+    .more-page-header h2 { color: var(--gold); font-size: 1.8rem; margin: 0; }
+    .close-more-page { background: transparent; border: none; color: white; font-size: 1.8rem; cursor: pointer; }
+    .more-page-body { padding: 60px 0; }
+    .more-filter-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 35px; flex-wrap: wrap; }
+    .more-filter-tab { padding: 10px 25px; border-radius: 30px; border: 2px solid var(--royal-blue); background: transparent; color: var(--royal-blue); font-weight: 600; cursor: pointer; }
+    .more-filter-tab.active { background: var(--royal-blue); color: white; }
+    .more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+    .more-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); cursor: pointer; border-bottom: 5px solid var(--gold); transition: 0.3s; }
+    .more-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .more-card .card-cover { position: relative; height: 200px; background: var(--soft-gold); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .more-card .card-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .more-card .card-body { padding: 20px; }
+    .more-card .card-body h3 { color: var(--royal-blue); font-size: 1.3rem; margin-bottom: 8px; }
+    .more-card .card-body .tag { display: inline-block; padding: 2px 10px; background: var(--soft-gold); color: var(--royal-blue); border-radius: 15px; font-size: 0.7rem; font-weight: 700; margin-bottom: 8px; }
+    .more-card .card-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .more-card .card-actions button { flex: 1; padding: 8px 12px; border-radius: 20px; border: none; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+
+    /* MODALS */
+    .detail-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 4000; justify-content: center; align-items: center; padding: 20px; }
+    .detail-modal-overlay.active { display: flex; }
+    .detail-modal-content { background: white; border-radius: 20px; max-width: 900px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; }
+    .detail-modal-header { background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue)); color: white; padding: 30px; border-radius: 20px 20px 0 0; }
+    .detail-modal-header h2 { color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+    .close-detail-modal-btn { position: absolute; top: 15px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; }
+    .detail-modal-body { padding: 30px; }
+    .detail-info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+    .detail-slideshow { position: relative; width: 100%; height: 350px; background: #000; border-radius: 12px; overflow: hidden; }
+    .detail-slideshow img { width: 100%; height: 100%; object-fit: contain; }
+    .detail-slideshow .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+    .detail-slideshow .nav-btn.prev { left: 10px; }
+    .detail-slideshow .nav-btn.next { right: 10px; }
+    .detail-thumbs { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; }
+    .detail-thumbs img { height: 60px; width: 80px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: 0.6; border: 2px solid transparent; }
+    .detail-thumbs img.active, .detail-thumbs img:hover { opacity: 1; border-color: var(--gold); }
+    .detail-actions-buttons { display: flex; gap: 10px; margin-top: 25px; flex-wrap: wrap; }
+    .detail-actions-buttons button { flex: 1; padding: 14px; border-radius: 30px; border: none; cursor: pointer; font-weight: 700; font-size: 0.95rem; min-width: 140px; }
+
+    .event-detail-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 4500; justify-content: center; align-items: center; padding: 20px; }
+    .event-detail-overlay.active { display: flex; }
+    .event-detail-modal { background: white; border-radius: 20px; max-width: 1000px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; }
+    .event-detail-header { background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue)); color: white; padding: 35px 30px; border-radius: 20px 20px 0 0; position: relative; }
+    .event-detail-header h2 { color: var(--gold); font-size: 1.8rem; margin-bottom: 12px; }
+    .event-detail-header .event-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.9rem; }
+    .event-detail-header .event-meta i { color: var(--gold); margin-right: 5px; }
+    .close-event-detail { position: absolute; top: 15px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; }
+    .event-detail-body { padding: 30px; }
+    .event-detail-body .event-description { color: #555; font-size: 1rem; margin-bottom: 25px; line-height: 1.7; }
+    .event-slideshow { position: relative; width: 100%; height: 400px; background: #000; border-radius: 12px; overflow: hidden; }
+    .event-slideshow img, .event-slideshow video { width: 100%; height: 100%; object-fit: contain; }
+    .event-slideshow .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+    .event-slideshow .nav-btn.prev { left: 10px; }
+    .event-slideshow .nav-btn.next { right: 10px; }
+    .event-slideshow .slide-counter { position: absolute; bottom: 10px; right: 15px; background: rgba(0,0,0,0.7); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; }
+    .event-thumbs { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding-bottom: 5px; }
+    .event-thumbs img, .event-thumbs video { height: 60px; width: 80px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: 0.6; border: 2px solid transparent; }
+    .event-thumbs img.active, .event-thumbs video.active { opacity: 1; border-color: var(--gold); }
+    .event-register-btn { display: block; width: 100%; padding: 16px; background: var(--success); color: white; border: none; border-radius: 40px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 25px; }
+
+    /* CONTACT */
+    .contact-section { background: white; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .contact-info-block { background: var(--light-bg); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); border-left: 6px solid var(--gold); }
+    .contact-info-block h3 { color: var(--royal-blue); margin-bottom: 20px; font-size: 1.4rem; }
+    .contact-info-block p { margin-bottom: 15px; font-size: 1rem; display: flex; align-items: flex-start; gap: 12px; }
+    .contact-info-block p i { color: var(--gold); font-size: 1.2rem; margin-top: 4px; min-width: 20px; }
+    .contact-info-block p a { color: var(--royal-blue); text-decoration: none; font-weight: 600; }
+    .contact-info-block .whatsapp-link { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; margin-top: 15px; }
+    .contact-form-block { background: var(--white); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); }
+    .contact-form-block h3 { color: var(--royal-blue); margin-bottom: 20px; font-size: 1.4rem; }
+    .contact-form-block form { display: flex; flex-direction: column; gap: 12px; }
+    .contact-form-block input, .contact-form-block textarea, .contact-form-block select { padding: 14px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 0.95rem; }
+    .contact-form-block button { background: var(--royal-blue); color: white; border: none; padding: 14px; border-radius: 40px; font-weight: 600; cursor: pointer; font-size: 1rem; }
+
+    /* DONATION */
+    .donation-section { background: var(--light-bg); }
+    .donation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .donation-card { background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .donation-card .qr-img { max-width: 200px; margin: 20px auto; border: 2px solid var(--soft-gold); border-radius: 10px; display: block; }
+    .donation-card .bank-details { text-align: left; margin-top: 20px; background: var(--light-bg); padding: 20px; border-radius: 10px; }
+    .donation-benefits h3 { color: var(--royal-blue); margin-bottom: 20px; }
+    .donation-benefits p { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
+    .donation-benefits i { color: var(--gold); margin-top: 4px; }
+    .donation-contact-box { margin-top: 30px; padding: 20px; background: var(--soft-gold); border-radius: 15px; }
+
+    /* INQUIRY */
+    .inquiry-section { background: var(--white); padding: 80px 0; }
+    .inquiry-form-container { max-width: 800px; margin: 0 auto; background: var(--light-bg); padding: 40px; border-radius: 20px; box-shadow: var(--shadow); }
+    .inquiry-form-container h3 { text-align: center; color: var(--royal-blue); margin-bottom: 30px; font-size: 1.8rem; }
+    .inquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .inquiry-form-group { display: flex; flex-direction: column; }
+    .inquiry-form-group label { font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; color: #333; }
+    .inquiry-form-group input, .inquiry-form-group select, .inquiry-form-group textarea { padding: 12px 15px; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
+    .inquiry-form-group textarea { resize: vertical; min-height: 80px; }
+    .inquiry-form-group.full-width { grid-column: span 2; }
+    .inquiry-radio-group { display: flex; gap: 20px; align-items: center; margin-top: 5px; flex-wrap: wrap; }
+    .inquiry-radio-group label { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.9rem; cursor: pointer; }
+    .inquiry-checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
+    .inquiry-checkbox-group input { width: 20px; height: 20px; margin-top: 3px; cursor: pointer; }
+    .inquiry-checkbox-group label { font-weight: 500; font-size: 0.9rem; cursor: pointer; }
+    .submit-inquiry-btn { width: 100%; padding: 16px; background: var(--royal-blue); color: white; border: none; border-radius: 40px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+    .submit-inquiry-btn:hover { background: var(--gold); color: var(--royal-blue); }
+    .inquiry-success-message { display: none; text-align: center; padding: 30px; background: #d4edda; color: #155724; border-radius: 10px; margin-top: 20px; font-size: 1.1rem; font-weight: 600; }
+
+    /* ADMIN */
+    .admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 5000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+    .admin-overlay.active { display: flex; }
+    .admin-modal { background: #f0f3f8; width: 98%; max-width: 1600px; max-height: 95vh; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; }
+    .admin-header { background: var(--royal-blue); padding: 16px 30px; color: white; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+    .admin-header h2 { color: var(--gold); font-size: 1.3rem; margin: 0; }
+    .admin-header .header-actions { display: flex; gap: 8px; }
+    .admin-close { background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+    .admin-body { flex: 1; overflow-y: auto; padding: 25px 30px; background: #f8fafc; }
+    .admin-section { background: white; border-radius: 12px; padding: 20px 25px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border-left: 5px solid var(--gold); }
+    .admin-section h3 { color: var(--royal-blue); font-size: 1.15rem; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .admin-section h3 i { color: var(--gold); font-size: 1.1rem; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .admin-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+    .admin-form-group { margin-bottom: 10px; }
+    .admin-form-group label { display: block; font-weight: 600; font-size: 0.78rem; margin-bottom: 4px; color: #334155; }
+    .admin-form-group input, .admin-form-group select, .admin-form-group textarea { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.85rem; }
+    .admin-form-group textarea { resize: vertical; }
+    .admin-btn { background: var(--royal-blue); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem; margin-top: 6px; }
+    .admin-btn.publish { background: var(--success); }
+    .admin-btn.draft { background: var(--warning); }
+    .admin-btn.delete { background: var(--danger); }
+    .admin-btn.info { background: var(--info); }
+    .upload-zone { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; cursor: pointer; background: #f8fafc; margin-bottom: 8px; }
+    .upload-zone:hover, .upload-zone.dragover { border-color: var(--gold); }
+    .upload-zone i { font-size: 1.6rem; color: var(--royal-blue); margin-bottom: 4px; }
+    .upload-zone p { font-size: 0.78rem; color: #64748b; }
+    .upload-zone input[type="file"] { display: none; }
+    .preview-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .preview-item { position: relative; width: 55px; height: 55px; border-radius: 4px; overflow: hidden; border: 2px solid #e2e8f0; }
+    .preview-item img, .preview-item video { width: 100%; height: 100%; object-fit: cover; }
+    .preview-item button { position: absolute; top: 1px; right: 1px; background: var(--danger); color: white; border: none; border-radius: 50%; width: 16px; height: 16px; cursor: pointer; font-size: 0.6rem; }
+    .admin-list { margin-top: 10px; }
+    .admin-list-item { background: #f8fafc; padding: 10px 12px; border-radius: 6px; margin-bottom: 6px; border-left: 4px solid var(--orange); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .admin-list-item .info { flex: 1; min-width: 180px; }
+    .admin-list-item .info strong { display: block; font-size: 0.85rem; }
+    .admin-list-item .info small { color: #64748b; font-size: 0.72rem; display: block; }
+    .admin-list-item .actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .admin-list-item .actions button { border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.72rem; font-weight: 600; }
+    .status-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.62rem; font-weight: 700; margin-left: 6px; }
+    .status-published { background: #d1fae5; color: #065f46; }
+    .status-draft { background: #fef3c7; color: #92400e; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 8px; }
+    .data-table th { background: var(--royal-blue); color: white; padding: 8px; text-align: left; font-weight: 600; }
+    .data-table td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .data-table .btn-del { background: var(--danger); color: white; border: none; padding: 3px 7px; border-radius: 4px; cursor: pointer; font-size: 0.68rem; }
+    .data-table .status-select { padding: 3px; border-radius: 4px; border: 1px solid #ccc; font-size: 0.7rem; }
+    .stats-card { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 20px; border-radius: 10px; text-align: center; border-left: 4px solid var(--info); }
+    .stats-card i { font-size: 2rem; color: var(--info); }
+    .stats-card h4 { margin: 10px 0 5px; color: var(--royal-blue); }
+    .stats-card p { font-size: 1.8rem; font-weight: 800; color: var(--info); }
+
+    /* RATINGS */
+    .rating-stars { color: var(--gold); font-size: 1.4rem; }
+    .review-item { background: white; padding: 15px; border-radius: 10px; margin-top: 10px; border-left: 4px solid var(--gold); box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+    .review-item strong { color: var(--royal-blue); display: block; margin-bottom: 5px; }
+    .review-item .stars { color: var(--gold); margin-bottom: 5px; }
+    .review-item p { color: #555; font-size: 0.9rem; }
+    #ratingSubmitMessage { margin-top: 10px; font-weight: 600; color: var(--success); }
+
+    /* VIEW COUNTER BADGE */
+    .view-counter-badge { position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue)); color: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 10px; font-weight: 700; z-index: 2000; border: 2px solid var(--gold); cursor: pointer; }
+    .view-counter-badge:hover { transform: translateY(-3px); }
+    .view-counter-badge i { color: var(--gold); font-size: 1.3rem; }
+    .view-counter-badge .count-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .view-counter-badge .count-text .label { font-size: 0.65rem; color: var(--soft-gold); text-transform: uppercase; letter-spacing: 1px; }
+    .view-counter-badge .count-text .count { font-size: 1.1rem; color: white; }
+
+    .visitor-ranking-section { background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue)); color: white; padding: 40px 0; text-align: center; }
+    .visitor-ranking-section h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 15px; }
+    .visitor-ranking-section .ranking-info { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .visitor-ranking-section .ranking-info i { font-size: 2.5rem; color: var(--gold); }
+    .visitor-ranking-section .rank-number { font-size: 3rem; font-weight: 800; color: white; font-family: 'Playfair Display', serif; }
+    .visitor-ranking-section .rank-label { font-size: 0.9rem; color: var(--soft-gold); text-transform: uppercase; letter-spacing: 2px; }
+    .visitor-ranking-section .ranking-badge { display: inline-block; background: var(--gold); color: var(--royal-blue); padding: 8px 25px; border-radius: 30px; font-weight: 700; margin-top: 15px; font-size: 0.9rem; }
+
+    @media (max-width: 992px) {
+      .about-grid, .mv-grid, .donation-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-slideshow .slide .content h1 { font-size: 2.5rem; }
+      .hero-slideshow .slide .content h2 { font-size: 1.5rem; }
+      .hero-section { height: 450px; }
+      .navbar .container { flex-direction: column; gap: 15px; }
+      .admin-grid, .admin-grid-3 { grid-template-columns: 1fr; }
+      .inquiry-grid { grid-template-columns: 1fr; }
+      .inquiry-form-group.full-width { grid-column: span 1; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { justify-content: center; }
+      .hero-slideshow .slide .content h1 { font-size: 2rem; }
+      .section-title h2 { font-size: 2.2rem; }
+      .top-bar .container { flex-direction: column; gap: 5px; }
+      .inquiry-form-container { padding: 25px; }
+      .admin-body { padding: 15px; }
+      .admin-section { padding: 15px; }
+      .hero-section { height: 500px; }
+      .view-counter-badge { padding: 8px 15px; }
+      .view-counter-badge .count-text .count { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- VIEW COUNTER BADGE -->
+<div class="view-counter-badge" id="viewCounterBadge" onclick="scrollToRanking()">
+  <i class="fas fa-eye"></i>
+  <div class="count-text">
+    <span class="label">Website Views</span>
+    <span class="count" id="viewCountBadge">0</span>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div><i class="fas fa-phone-alt"></i> <span id="topPhone">+91 9833843526</span> <i class="fas fa-envelope" style="margin-left:20px;"></i> <span id="topEmail">info@westarfoundation.org</span></div>
+    <div><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="logo-area">
+      <img id="siteLogo" src="https://i.ibb.co/6PZ8Z5Z/we-star-foundation-logo.png" alt="Logo" class="logo-image">
+      <div class="logo-text">
+        <h1 id="siteTitle">WE STAR FOUNDATION</h1>
+        <div class="tagline" id="siteTagline">Together We Can Make a Difference</div>
+        <div style="font-size:0.65rem; color:#777;">Navi Mumbai</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li>
+      <li><a href="#events">Events</a></li><li><a href="#donation">Donate</a></li><li><a href="#join">Join Us</a></li><li><a href="#ratings">Reviews</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <a href="#inquiryForm" class="btn btn-gold" style="margin-right:8px;"><i class="fas fa-envelope"></i> Enquire</a>
+      <a href="#donation" class="btn btn-gold"><i class="fas fa-heart"></i> Donate</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-section">
+  <div class="hero-slideshow" id="heroSlideshow"></div>
+  <button class="nav-btn prev" onclick="heroPrevSlide()"><i class="fas fa-chevron-left"></i></button>
+  <button class="nav-btn next" onclick="heroNextSlide()"><i class="fas fa-chevron-right"></i></button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:white;">
+  <div class="container">
+    <div class="section-title"><h2>About Us</h2></div>
+    <div class="about-grid">
+      <div class="about-text" id="aboutText"><p>Loading...</p></div>
+      <div class="about-image"><img id="aboutImg" src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Community"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section style="background:var(--light-bg);">
+  <div class="container">
+    <div class="section-title"><h2>Mission & Vision</h2></div>
+    <div class="mv-grid">
+      <div class="mv-card"><i class="fas fa-bullseye"></i><h3>Our Mission</h3><p id="missionText">Loading...</p></div>
+      <div class="mv-card"><i class="fas fa-eye"></i><h3>Our Vision</h3><p id="visionText">Loading...</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-title"><h2>Our Services</h2></div>
+    <div class="services-grid"><div class="services-track" id="servicesContainer"></div></div>
+    <div style="text-align:center; margin-top:40px;">
+      <button onclick="openMorePage()" class="btn btn-gold" style="padding:15px 40px; font-size:1.1rem;">More Services & Skill Development Courses <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="events-section">
+  <div class="container">
+    <div class="section-title"><h2>Events & Activities</h2><p>Discover our upcoming events, ongoing programs, and past achievements.</p></div>
+    <div class="events-filter-tabs">
+      <button class="events-filter-tab active" onclick="filterEvents('all', this)">All</button>
+      <button class="events-filter-tab" onclick="filterEvents('upcoming', this)">Upcoming</button>
+      <button class="events-filter-tab" onclick="filterEvents('ongoing', this)">Ongoing</button>
+      <button class="events-filter-tab" onclick="filterEvents('completed', this)">Completed</button>
+    </div>
+    <div class="events-grid" id="publicEventsGrid"></div>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section id="donation" class="donation-section">
+  <div class="container">
+    <div class="section-title"><h2>Support Our Cause</h2><p id="donationAppealText">Your contribution helps us empower communities.</p></div>
+    <div class="donation-grid">
+      <div class="donation-card">
+        <h3><i class="fas fa-qrcode"></i> Scan to Donate</h3>
+        <img id="donationQR" class="qr-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjE0MCIgeT0iMTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjEwIiB5PSIxNDAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjMDAwIi8+PHRleHQgeD0iMTAwIiB5PSIxOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0NBTiBNRTwvdGV4dD48L3N2Zz4=" alt="QR">
+        <p id="donationUPI" style="font-weight:600; color:var(--royal-blue);">UPI: westarfoundation@upi</p>
+        <div class="bank-details">
+          <h4><i class="fas fa-university"></i> Bank Details</h4>
+          <p><strong>Account Name:</strong> <span id="bankAccName">WE STAR FOUNDATION</span></p>
+          <p><strong>Account No:</strong> <span id="bankAccNo">1234567890</span></p>
+          <p><strong>IFSC Code:</strong> <span id="bankIFSC">SBIN0001234</span></p>
+          <p><strong>Bank Name:</strong> <span id="bankName">State Bank of India</span></p>
+        </div>
+      </div>
+      <div class="donation-benefits" id="donationBenefitsContainer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== JOIN US / VOLUNTEER REGISTRATION ========== -->
+<section id="join" style="background: linear-gradient(145deg, var(--royal-blue), var(--deep-blue)); color: white; padding: 80px 0;">
+  <div class="container">
+    <div class="section-title">
+      <h2 style="color: white; border-bottom-color: var(--gold);">Join Us</h2>
+      <p style="color: #ddd;">Be a part of the change. Register as a volunteer, social worker, donor, or partner.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h3 style="color: var(--gold); margin-bottom: 20px;">Express Your Interest</h3>
+        <form id="volunteerForm" style="display: flex; flex-direction: column; gap: 12px;">
+          <input type="text" name="fullName" placeholder="Full Name *" required
+                 style="padding: 14px; border: none; border-radius: 40px; font-family: inherit;">
+          <input type="email" name="email" placeholder="Email *" required
+                 style="padding: 14px; border: none; border-radius: 40px; font-family: inherit;">
+          <input type="tel" name="mobile" placeholder="Mobile Number *" required
+                 style="padding: 14px; border: none; border-radius: 40px; font-family: inherit;">
+          <select name="interest" required
+                  style="padding: 14px; border: none; border-radius: 40px; font-family: inherit;">
+            <option value="" disabled selected>I am interested as</option>
+            <option>Volunteer</option>
+            <option>Social Worker</option>
+            <option>Donor</option>
+            <option>Community Supporter</option>
+            <option>Training Partner</option>
+            <option>Corporate Partner</option>
+            <option>Social Organization</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Message (optional)"
+                    style="padding: 14px; border: none; border-radius: 20px; font-family: inherit;"></textarea>
+          <button type="submit"
+                  style="background: var(--gold); color: var(--royal-blue); border: none; padding: 16px; border-radius: 40px; font-weight: 700; font-size: 1rem; cursor: pointer;">
+            Submit Registration <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+      <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; border: 1px solid rgba(212, 175, 55, 0.3);">
+        <h3 style="color: var(--gold); margin-bottom: 20px;">Why Join Us?</h3>
+        <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--gold); margin-right: 10px;"></i> Make a tangible difference in your community.</p>
+        <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--gold); margin-right: 10px;"></i> Gain valuable experience and skills.</p>
+        <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--gold); margin-right: 10px;"></i> Work alongside dedicated change-makers.</p>
+        <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--gold); margin-right: 10px;"></i> Contribute to a more equal and just society.</p>
+        <p style="margin-top: 30px; font-style: italic; color: var(--soft-gold);">"Together for Humanity. Together for Equality. Together for a Better Tomorrow."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-title"><h2>Contact Us</h2><p>Get in touch with us. We'd love to hear from you.</p></div>
+    <div class="contact-grid">
+      <div class="contact-info-block">
+        <h3><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Our Address</h3>
+        <p><i class="fas fa-map-marker-alt"></i> <span id="contactAddress">WE STAR FOUNDATION, Navi Mumbai, Maharashtra, India</span></p>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+919833843526" id="contactPhone">+91 9833843526</a></p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:info@westarfoundation.org" id="contactEmail">info@westarfoundation.org</a></p>
+        <a href="https://wa.me/919833843526" id="whatsappLink" class="whatsapp-link" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+      <div class="contact-form-block">
+        <h3><i class="fas fa-paper-plane" style="color:var(--gold);"></i> Send a Message</h3>
+        <form id="contactForm">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY FORM -->
+<section id="inquiryForm" class="inquiry-section">
+  <div class="container">
+    <div class="section-title"><h2>Online Inquiry Form</h2><p>Have a question? Fill out the form below and our team will get back to you.</p></div>
+    <div class="inquiry-form-container">
+      <form id="publicInquiryForm">
+        <div class="inquiry-grid">
+          <div class="inquiry-form-group"><label>Full Name *</label><input type="text" name="fullName" required placeholder="Your full name"></div>
+          <div class="inquiry-form-group"><label>Mobile Number *</label><input type="tel" name="mobile" required placeholder="10-digit mobile number" pattern="[0-9]{10}"></div>
+          <div class="inquiry-form-group"><label>WhatsApp Number</label><input type="tel" name="whatsapp" placeholder="Optional"></div>
+          <div class="inquiry-form-group"><label>Email Address</label><input type="email" name="email" placeholder="Optional"></div>
+          <div class="inquiry-form-group"><label>City / Area *</label><input type="text" name="city" required placeholder="Your city or area"></div>
+          <div class="inquiry-form-group">
+            <label>Inquiry Type *</label>
+            <select name="inquiryType" required>
+              <option value="" disabled selected>Select inquiry type</option>
+              <option>General Inquiry</option><option>Skill Development Courses</option><option>Other Services</option>
+              <option>Education Support</option><option>Employment Assistance</option><option>Healthcare Services</option>
+              <option>Social Welfare Programs</option><option>Donation</option><option>Volunteer Registration</option><option>Other</option>
+            </select>
+          </div>
+          <div class="inquiry-form-group full-width">
+            <label>Select Course or Service</label>
+            <select name="courseService" id="inquiryCourseService"><option value="">-- Select Course or Service --</option></select>
+          </div>
+          <div class="inquiry-form-group full-width"><label>Message / Additional Information</label><textarea name="message" rows="3" placeholder="Tell us more about your inquiry..."></textarea></div>
+          <div class="inquiry-form-group full-width">
+            <label>Preferred Contact Method *</label>
+            <div class="inquiry-radio-group">
+              <label><input type="radio" name="contactMethod" value="Phone" required> Phone Call</label>
+              <label><input type="radio" name="contactMethod" value="WhatsApp"> WhatsApp</label>
+              <label><input type="radio" name="contactMethod" value="Email"> Email</label>
+            </div>
+          </div>
+          <div class="inquiry-checkbox-group full-width">
+            <input type="checkbox" id="privacyConsent" name="privacyConsent" required>
+            <label for="privacyConsent">I agree to the privacy policy and consent to being contacted by WE STAR FOUNDATION regarding my inquiry. *</label>
+          </div>
+        </div>
+        <button type="submit" class="submit-inquiry-btn">Submit Inquiry <i class="fas fa-paper-plane"></i></button>
+        <div class="inquiry-success-message" id="inquirySuccessMessage"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- RATINGS & REVIEWS -->
+<section id="ratings" class="contact-section" style="background:var(--light-bg);">
+  <div class="container">
+    <div class="section-title"><h2>Ratings & Reviews</h2><p>Share your experience with WE STAR FOUNDATION.</p></div>
+    <div class="contact-grid">
+      <div class="contact-info-block">
+        <h3>Community Feedback</h3>
+        <p><strong id="ratingAverage">0.0 / 5</strong> &nbsp; <span id="ratingStars" class="rating-stars" aria-label="Average rating">☆☆☆☆☆</span></p>
+        <p id="ratingCount">0 reviews</p>
+        <div id="publicReviews"></div>
+      </div>
+      <div class="contact-form-block">
+        <h3>Give a Rating</h3>
+        <form id="publicRatingForm">
+          <input name="reviewName" type="text" placeholder="Your Name" required maxlength="80">
+          <label for="ratingScore">Your Rating</label>
+          <select id="ratingScore" name="ratingScore" required>
+            <option value="">Select stars</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Needs Improvement</option>
+          </select>
+          <textarea name="reviewText" rows="4" placeholder="Write your review (optional)" maxlength="1000"></textarea>
+          <button type="submit">Submit Review</button>
+          <p id="ratingSubmitMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISITOR RANKING -->
+<section id="visitorRanking" class="visitor-ranking-section">
+  <div class="container">
+    <h3><i class="fas fa-trophy"></i> Website Popularity Ranking</h3>
+    <div class="ranking-info">
+      <i class="fas fa-eye"></i>
+      <div>
+        <div class="rank-number" id="totalViewsDisplay">0</div>
+        <div class="rank-label">Total Website Views</div>
+      </div>
+    </div>
+    <div class="ranking-badge" id="rankingBadge">🌟 Rising Star in Navi Mumbai</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--deep-blue); color:rgba(255,255,255,0.8); padding:60px 0 30px;">
+  <div class="container">
+    <div style="text-align:center; border-top:1px solid rgba(255,255,255,0.1); margin-top:20px; padding-top:20px; font-size:0.9rem;">© 2026 <span id="footerYearName">WE STAR FOUNDATION</span>. | westarfoundation.in/NaviMumbai</div>
+  </div>
+</footer>
+
+<!-- MORE PAGE -->
+<div class="more-page-overlay" id="morePage">
+  <div class="more-page-header">
+    <div class="container">
+      <h2><i class="fas fa-star"></i> More Services & Skill Development Courses</h2>
+      <button class="close-more-page" onclick="closeMorePage()"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+  <div class="more-page-body">
+    <div class="container">
+      <div class="more-filter-tabs">
+        <button class="more-filter-tab active" onclick="filterMoreItems('all', this)">All</button>
+        <button class="more-filter-tab" onclick="filterMoreItems('service', this)">Services</button>
+        <button class="more-filter-tab" onclick="filterMoreItems('course', this)">Skill Courses</button>
+      </div>
+      <div class="more-grid" id="moreGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="detail-modal-overlay" id="detailModalOverlay">
+  <div class="detail-modal-content">
+    <div class="detail-modal-header">
+      <button class="close-detail-modal-btn" onclick="closeDetailModal()"><i class="fas fa-times"></i></button>
+      <h2 id="detailModalTitle">Title</h2>
+      <span class="tag" id="detailModalTag">Service</span>
+    </div>
+    <div class="detail-modal-body">
+      <p id="detailModalDesc"></p>
+      <div id="detailModalInfoRows"></div>
+      <div class="detail-gallery" id="detailModalGallerySection">
+        <h3><i class="fas fa-images"></i> Photo Gallery</h3>
+        <div class="detail-slideshow">
+          <button class="nav-btn prev" onclick="moveDetailModalSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+          <img id="detailModalSlideImg" src="" alt="Gallery">
+          <button class="nav-btn next" onclick="moveDetailModalSlide(1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="slide-counter" id="detailModalSlideCounter" style="position:absolute;bottom:10px;right:15px;background:rgba(0,0,0,0.7);color:white;padding:5px 15px;border-radius:20px;font-size:0.85rem;">1 / 1</div>
+        </div>
+        <div class="detail-thumbs" id="detailModalThumbs"></div>
+      </div>
+      <div class="detail-actions-buttons">
+        <button class="btn-enquire" onclick="detailModalEnquire()" style="background:var(--success); color:white;"><i class="fab fa-whatsapp"></i> Enquire on WhatsApp</button>
+        <button class="btn-whatsapp-enquiry" onclick="detailModalCall()" style="background:var(--royal-blue); color:white;"><i class="fas fa-phone"></i> Call Us</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT DETAIL MODAL -->
+<div class="event-detail-overlay" id="eventDetailOverlay">
+  <div class="event-detail-modal">
+    <div class="event-detail-header">
+      <button class="close-event-detail" onclick="closeEventDetail()"><i class="fas fa-times"></i></button>
+      <h2 id="eventDetailTitle">Event Title</h2>
+      <div class="event-meta">
+        <span><i class="fas fa-calendar-alt"></i> <span id="eventDetailDate">Date</span></span>
+        <span><i class="fas fa-clock"></i> <span id="eventDetailTime">Time</span></span>
+        <span><i class="fas fa-map-marker-alt"></i> <span id="eventDetailLocation">Location</span></span>
+        <span><i class="fas fa-tag"></i> <span id="eventDetailCategory">Category</span></span>
+      </div>
+    </div>
+    <div class="event-detail-body">
+      <p class="event-description" id="eventDetailDesc"></p>
+      <div class="event-gallery" id="eventDetailGallerySection">
+        <h3><i class="fas fa-images"></i> Event Gallery</h3>
+        <div class="event-slideshow">
+          <button class="nav-btn prev" onclick="moveEventSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+          <div id="eventDetailMediaContainer"></div>
+          <button class="nav-btn next" onclick="moveEventSlide(1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="slide-counter" id="eventDetailSlideCounter">1 / 1</div>
+        </div>
+        <div class="event-thumbs" id="eventDetailThumbs"></div>
+      </div>
+      <button class="event-register-btn" id="eventRegisterBtn" onclick="registerForEvent()"><i class="fas fa-paper-plane"></i> Register / Enquire About This Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="login-overlay" id="loginOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:6000; justify-content:center; align-items:center;">
+  <div class="login-box" style="background:white; padding:45px 35px; border-radius:20px; width:90%; max-width:420px; text-align:center;">
+    <h2 style="color:var(--royal-blue); margin-bottom:10px;"><i class="fas fa-lock"></i> Admin Login</h2>
+    <p style="color:#666; margin-bottom:25px; font-size:0.9rem;">Authorized personnel only</p>
+    <div class="login-error" id="loginError" style="color:var(--danger); font-size:0.9rem; margin-bottom:10px; display:none;">Invalid credentials</div>
+    <input type="text" id="loginUser" placeholder="Username" style="width:100%; padding:15px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+    <input type="password" id="loginPass" placeholder="Password" style="width:100%; padding:15px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+    <button id="loginBtn" style="width:100%; padding:15px; background:var(--royal-blue); color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Login</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-modal">
+    <div class="admin-header">
+      <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard – Edit Everything</h2>
+      <div class="header-actions">
+        <button class="admin-btn info" onclick="previewSite()" style="margin:0;"><i class="fas fa-eye"></i> Preview</button>
+        <button class="admin-close" id="adminCloseBtn"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-section">
+        <h3><i class="fas fa-chart-bar"></i> Website Statistics</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px;">
+          <div class="stats-card"><i class="fas fa-eye"></i><h4>Total Views</h4><p id="adminTotalViews">0</p></div>
+          <div class="stats-card" style="background:linear-gradient(135deg,#fef3c7,#fde68a); border-left-color:var(--warning);"><i class="fas fa-calendar-alt" style="color:var(--warning);"></i><h4 style="color:#92400e;">Events</h4><p style="color:#92400e;" id="statEvents">0</p></div>
+          <div class="stats-card" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0); border-left-color:var(--success);"><i class="fas fa-users" style="color:var(--success);"></i><h4 style="color:#065f46;">Volunteers</h4><p style="color:#065f46;" id="statVolunteers">0</p></div>
+          <div class="stats-card" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8); border-left-color:#ec4899;"><i class="fas fa-envelope-open-text" style="color:#ec4899;"></i><h4 style="color:#831843;">Inquiries</h4><p style="color:#831843;" id="statInquiries">0</p></div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-globe"></i> 1. Website Identity</h3>
+        <div class="admin-grid">
+          <div class="admin-form-group"><label>Organization Name</label><input type="text" id="editSiteTitle"></div>
+          <div class="admin-form-group"><label>Tagline</label><input type="text" id="editSiteTagline"></div>
+        </div>
+        <div class="admin-form-group"><label>Logo</label>
+          <img id="currentLogoPreview" src="" style="max-height:60px; border:1px solid #ddd; border-radius:6px; padding:4px; margin-bottom:6px;">
+          <div class="upload-zone" id="logoUploadZone" onclick="document.getElementById('logoFileInput').click()"><i class="fas fa-cloud-upload-alt"></i><p>Click or drag & drop new logo</p><input type="file" id="logoFileInput" accept="image/*"></div>
+          <div class="preview-grid" id="logoPreview"></div>
+          <button class="admin-btn" onclick="saveLogo()">Update Logo</button>
+        </div>
+        <button class="admin-btn publish" onclick="saveIdentity()"><i class="fas fa-save"></i> Save Identity</button>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-home"></i> 2. Home Page Content</h3>
+        <div class="admin-form-group"><label>Hero Title</label><input type="text" id="editHeroTitle"></div>
+        <div class="admin-form-group"><label>Hero Description</label><textarea id="editHeroDesc" rows="3"></textarea></div>
+        <button class="admin-btn publish" onclick="saveHomeContent()"><i class="fas fa-save"></i> Save Home Content</button>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-info-circle"></i> 3. About Us, Mission & Vision</h3>
+        <div class="admin-form-group"><label>About Us Text</label><textarea id="editAboutText" rows="5"></textarea></div>
+        <div class="admin-form-group"><label>About Us Image</label>
+          <img id="currentAboutImgPreview" src="" style="max-height:100px; border:1px solid #ddd; border-radius:6px; padding:4px; margin-bottom:6px;">
+          <div class="upload-zone" id="aboutImgUploadZone" onclick="document.getElementById('aboutImgFileInput').click()"><i class="fas fa-cloud-upload-alt"></i><p>Click or drag & drop to upload image</p><input type="file" id="aboutImgFileInput" accept="image/*"></div>
+          <div class="preview-grid" id="aboutImgPreview"></div>
+          <button class="admin-btn" onclick="saveAboutImage()"><i class="fas fa-save"></i> Update About Image</button>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-form-group"><label>Mission Text</label><textarea id="editMission" rows="3"></textarea></div>
+          <div class="admin-form-group"><label>Vision Text</label><textarea id="editVision" rows="3"></textarea></div>
+        </div>
+        <button class="admin-btn publish" onclick="saveAbout()"><i class="fas fa-save"></i> Save About / Mission / Vision</button>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-address-book"></i> 4. Contact Details & Address</h3>
+        <div class="admin-grid">
+          <div class="admin-form-group"><label>Office Address</label><textarea id="editContactAddress" rows="2"></textarea></div>
+          <div class="admin-form-group"><label>Phone Number</label><input type="text" id="editContactPhone"></div>
+          <div class="admin-form-group"><label>Email Address</label><input type="text" id="editContactEmail"></div>
+          <div class="admin-form-group"><label>WhatsApp Number</label><input type="text" id="editWhatsappNumber"></div>
+        </div>
+        <button class="admin-btn publish" onclick="saveContact()"><i class="fas fa-save"></i> Save Contact</button>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-hand-holding-heart"></i> 5. Donation Details</h3>
+        <div class="admin-grid">
+          <div class="admin-form-group"><label>Donation Appeal Text</label><textarea id="editDonationAppeal" rows="2"></textarea></div>
+          <div class="admin-form-group"><label>UPI ID</label><input type="text" id="editDonationUPI"></div>
+        </div>
+        <div class="admin-form-group"><label>Donation QR Code</label>
+          <img id="currentQRPreview" src="" style="max-height:100px; border:1px solid #ddd; border-radius:6px; padding:4px; margin-bottom:6px;">
+          <div class="upload-zone" id="qrUploadZone" onclick="document.getElementById('qrFileInput').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload QR Code</p><input type="file" id="qrFileInput" accept="image/*"></div>
+          <div class="preview-grid" id="qrPreview"></div>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-form-group"><label>Bank Account Name</label><input type="text" id="editBankAccName"></div>
+          <div class="admin-form-group"><label>Account No.</label><input type="text" id="editBankAccNo"></div>
+          <div class="admin-form-group"><label>IFSC Code</label><input type="text" id="editBankIFSC"></div>
+          <div class="admin-form-group"><label>Bank Name</label><input type="text" id="editBankName"></div>
+        </div>
+        <div class="admin-form-group"><label>Donation Benefits (one per line)</label><textarea id="editDonationBenefits" rows="5"></textarea></div>
+        <button class="admin-btn publish" onclick="saveDonation()"><i class="fas fa-save"></i> Save Donation</button>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-images"></i> 6. Home Page Slide Media</h3>
+        <div class="admin-form-group"><label>Slide Title</label><input type="text" id="slideTitle"></div>
+        <div class="upload-zone" id="slideUploadZone" onclick="document.getElementById('slideFileInput').click()"><i class="fas fa-cloud-upload-alt"></i><p>Click or drag & drop to upload slide image</p><input type="file" id="slideFileInput" accept="image/*"></div>
+        <div class="preview-grid" id="slidePreview"></div>
+        <div class="admin-form-group"><label>Slide Description</label><textarea id="slideDesc" rows="2"></textarea></div>
+        <div class="admin-form-group"><label>Photo Caption</label><input type="text" id="slideCaption"></div>
+        <div class="admin-grid">
+          <div class="admin-form-group"><label>Status</label><select id="slideStatus"><option value="draft">Draft</option><option value="published">Publish</option></select></div>
+        </div>
+        <button class="admin-btn" onclick="addSlide()"><i class="fas fa-plus"></i> Add Slide</button>
+        <div class="admin-list" id="adminSlideList"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-star"></i> 7. More Services & Skill Development Courses</h3>
+        <div class="admin-grid-3">
+          <div class="admin-form-group"><label>Type</label><select id="newItemType"><option value="service">Service</option><option value="course">Course</option></select></div>
+          <div class="admin-form-group"><label>Title</label><input type="text" id="newItemTitle"></div>
+          <div class="admin-form-group"><label>Icon (FA class)</label><input type="text" id="newItemIcon" placeholder="fa-graduation-cap"></div>
+        </div>
+        <div class="admin-form-group"><label>Description</label><textarea id="newItemDesc" rows="2"></textarea></div>
+        <div class="admin-grid-3">
+          <div class="admin-form-group"><label>Duration (courses)</label><input type="text" id="newItemDuration"></div>
+          <div class="admin-form-group"><label>Eligibility (courses)</label><input type="text" id="newItemEligibility"></div>
+          <div class="admin-form-group"><label>Admission (courses)</label><select id="newItemAdmission"><option>Open</option><option>Closed</option><option>Limited Seats</option></select></div>
+        </div>
+        <div class="admin-form-group"><label>Photo Caption</label><input type="text" id="newItemCaption"></div>
+        <div class="upload-zone" id="itemPhotoUploadZone" onclick="document.getElementById('itemPhotoInput').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload Photos (Multiple)</p><input type="file" id="itemPhotoInput" accept="image/*" multiple></div>
+        <div class="preview-grid" id="itemPhotoPreview"></div>
+        <div class="admin-grid-3">
+          <div class="admin-form-group"><label>Status</label><select id="newItemStatus"><option value="published">Publish</option><option value="draft">Draft</option></select></div>
+        </div>
+        <button class="admin-btn" onclick="addMoreItem()"><i class="fas fa-plus"></i> Add Item</button>
+        <div class="admin-list" id="adminMoreItemsList"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-calendar-alt"></i> 8. Events & Activities</h3>
+        <div class="admin-grid-3">
+          <div class="admin-form-group"><label>Event Title</label><input type="text" id="newEventTitle"></div>
+          <div class="admin-form-group"><label>Date</label><input type="date" id="newEventDate"></div>
+          <div class="admin-form-group"><label>Time</label><input type="time" id="newEventTime"></div>
+        </div>
+        <div class="admin-grid-3">
+          <div class="admin-form-group"><label>Location</label><input type="text" id="newEventLocation"></div>
+          <div class="admin-form-group"><label>Category</label><select id="newEventCategory"></select></div>
+          <div class="admin-form-group"><label>Status</label><select id="newEventStatus"><option value="upcoming">Upcoming</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option></select></div>
+        </div>
+        <div class="admin-form-group"><label>Description</label><textarea id="newEventDesc" rows="2"></textarea></div>
+        <div class="admin-form-group"><label>Photo Caption</label><input type="text" id="newEventCaption"></div>
+        <div class="admin-grid-3">
+          <div class="admin-form-group"><label>Publish Status</label><select id="newEventPublishStatus"><option value="published">Publish</option><option value="draft">Draft</option></select></div>
+          <div class="admin-form-group"><label>New Category</label><input type="text" id="newEventCategoryName" placeholder="Type and add"></div>
+          <div class="admin-form-group"><label>&nbsp;</label><button class="admin-btn" onclick="addEventCategory()" style="width:100%;"><i class="fas fa-plus"></i> Add Category</button></div>
+        </div>
+        <div class="upload-zone" id="eventMediaUploadZone" onclick="document.getElementById('eventMediaInput').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload Photos/Videos (Multiple)</p><input type="file" id="eventMediaInput" accept="image/*,video/*" multiple></div>
+        <div class="preview-grid" id="eventMediaPreview"></div>
+        <button class="admin-btn" onclick="addEvent()"><i class="fas fa-plus"></i> Create Event</button>
+        <div class="admin-list" id="adminEventList"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-envelope-open-text"></i> 9. Inquiries & Messages</h3>
+        <button class="admin-btn publish" onclick="exportInquiriesCSV()" style="margin-bottom:10px;"><i class="fas fa-file-csv"></i> Export CSV</button>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Type</th><th>Course/Service</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="inquiriesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-users"></i> 10. Volunteer Registrations</h3>
+        <button class="admin-btn publish" onclick="exportVolunteersCSV()" style="margin-bottom:10px;"><i class="fas fa-file-csv"></i> Export CSV</button>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Mobile</th><th>Interest</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="volunteersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-database"></i> 11. Activity Log & Backup</h3>
+        <p style="color:#9a3412;background:#fff7ed;padding:10px;border-radius:6px;margin-bottom:10px;">Note: this standalone HTML saves data in this browser only. Download backups regularly.</p>
+        <button class="admin-btn publish" onclick="downloadBackup()"><i class="fas fa-download"></i> Download Backup (JSON)</button>
+        <div class="admin-form-group" style="margin-top:10px;"><label>Restore Backup</label><input type="file" id="restoreFileInput" accept=".json"></div>
+        <button class="admin-btn draft" onclick="restoreBackup()"><i class="fas fa-upload"></i> Restore Backup</button>
+        <div id="activityLog" style="margin-top:15px; background:#f8fafc; border-radius:6px; padding:8px; max-height:150px; overflow-y:auto; font-size:0.78rem;"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3><i class="fas fa-star"></i> 12. Ratings & Reviews</h3>
+        <p>Approve reviews before they appear publicly.</p>
+        <div id="adminReviewsList" class="admin-list"></div>
+      </div>
+
+      <div style="text-align:center; padding:20px 0 10px;">
+        <button class="admin-btn publish" onclick="saveAll()" style="padding:14px 40px; font-size:1rem;"><i class="fas fa-save"></i> Save All Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ================= ADMIN ACCESS =================
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+      e.preventDefault();
+      if (sessionStorage.getItem('wsf_logged_in') === 'true') openAdminPanel();
+      else document.getElementById('loginOverlay').style.display = 'flex';
+    }
+  });
+  if (window.location.hash === '#wsf-admin') {
+    if (sessionStorage.getItem('wsf_logged_in') === 'true') openAdminPanel();
+    else document.getElementById('loginOverlay').style.display = 'flex';
+  }
+
+  // ================= VIEW COUNTER =================
+  function incrementViewCount() {
+    let views = parseInt(localStorage.getItem('wsf_view_count') || '0', 10);
+    views += 1;
+    localStorage.setItem('wsf_view_count', views.toString());
+    return views;
+  }
+  function getViewCount() {
+    return parseInt(localStorage.getItem('wsf_view_count') || '0', 10);
+  }
+  function renderViewCount() {
+    const count = getViewCount();
+    const badge = document.getElementById('viewCountBadge');
+    const display = document.getElementById('totalViewsDisplay');
+    const adminDisplay = document.getElementById('adminTotalViews');
+    if (badge) badge.innerText = count;
+    if (display) display.innerText = count;
+    if (adminDisplay) adminDisplay.innerText = count;
+    const rankingBadge = document.getElementById('rankingBadge');
+    if (rankingBadge) {
+      if (count >= 1000) rankingBadge.innerText = '🏆 Rank #1 in Navi Mumbai';
+      else if (count >= 500) rankingBadge.innerText = '🥈 Rank #2 in Navi Mumbai';
+      else if (count >= 100) rankingBadge.innerText = '🥉 Rank #3 in Navi Mumbai';
+      else rankingBadge.innerText = '🌟 Rising Star in Navi Mumbai';
+    }
+  }
+  function scrollToRanking() {
+    const el = document.getElementById('visitorRanking');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ================= ACTIVITY LOG =================
+  function logActivity(action) {
+    const log = JSON.parse(localStorage.getItem('wsf_activity_log') || '[]');
+    log.unshift({ timestamp: new Date().toISOString(), action });
+    if (log.length > 200) log.pop();
+    localStorage.setItem('wsf_activity_log', JSON.stringify(log));
+    renderActivityLog();
+  }
+  function renderActivityLog() {
+    const log = JSON.parse(localStorage.getItem('wsf_activity_log') || '[]');
+    const container = document.getElementById('activityLog');
+    if (!container) return;
+    if (log.length === 0) { container.innerHTML = '<p style="text-align:center; color:#94a3b8;">No activity yet.</p>'; return; }
+    container.innerHTML = log.slice(0, 30).map(e =>
+      `<div style="padding:4px 0; border-bottom:1px solid #e2e8f0; display:flex; gap:8px;">
+        <span style="color:#64748b; min-width:120px;">${new Date(e.timestamp).toLocaleString()}</span>
+        <span>${e.action}</span>
+      </div>`
+    ).join('');
+  }
+
+  // ================= DEFAULT DATA =================
+  const placeholderImg = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlZWVlZWUiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+SW1hZ2UgUGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+';
+  const defaultQR = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjE0MCIgeT0iMTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjEwIiB5PSIxNDAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjMDAwIi8+PHRleHQgeD0iMTAwIiB5PSIxOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0NBTiBNRTwvdGV4dD48L3N2Zz4=';
+
+  const DEFAULT_DATA = {
+    siteTitle: 'WE STAR FOUNDATION',
+    siteTagline: 'Together We Can Make a Difference',
+    siteLogo: 'https://i.ibb.co/6PZ8Z5Z/we-star-foundation-logo.png',
+    heroTitle: 'WE STAR FOUNDATION',
+    heroDesc: 'Supporting education, healthcare, skill development, employment and social welfare.',
+    aboutText: 'WE STAR FOUNDATION is a dedicated social welfare organization based in Navi Mumbai, Maharashtra, committed to holistic community development. We work tirelessly to uplift marginalized communities and provide opportunities for a better life.',
+    aboutImg: 'https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=800',
+    mission: 'To empower individuals and communities through education, skill development, healthcare access, and social welfare programs.',
+    vision: 'A just and equitable society where every person has the opportunity to reach their full potential.',
+    contactAddress: 'WE STAR FOUNDATION, Navi Mumbai, Maharashtra, India',
+    contactPhone: '+91 9833843526',
+    contactEmail: 'info@westarfoundation.org',
+    whatsappNumber: '919833843526',
+    donationAppeal: 'Your contribution helps us empower communities.',
+    donationBenefits: '100% of your donation goes to community programs.\nTransparent and accountable fund management.\nTax benefits under Section 80G (if applicable).\nYour support changes lives.',
+    donationUPI: 'westarfoundation@upi',
+    donationQR: defaultQR,
+    bankAccName: 'WE STAR FOUNDATION',
+    bankAccNo: '1234567890',
+    bankIFSC: 'SBIN0001234',
+    bankName: 'State Bank of India',
+    donationPhone: '+91 9833843526',
+    donationEmail: 'info@westarfoundation.org',
+    slides: [
+      { id: 1, title: 'Empowering Communities', img: 'https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=1600', desc: 'Together we can make a difference in the lives of those in need.', caption: 'Community Empowerment Program', status: 'published' },
+      { id: 2, title: 'Education for All', img: 'https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=1600', desc: 'Providing quality education and skill development opportunities.', caption: 'Education Support Initiative', status: 'published' },
+      { id: 3, title: 'Healthcare Support', img: 'https://images.pexels.com/photos/3768131/pexels-photo-3768131.jpeg?auto=compress&cs=tinysrgb&w=1600', desc: 'Free medical camps and health checkups for the community.', caption: 'Free Health Checkup Camp', status: 'published' }
+    ],
+    eventCategories: ['Health Camp', 'Education Program', 'Skill Workshop', 'Community Program', 'Social Welfare', 'Special Event', 'Achievement'],
+    events: [
+      { id: 1, title: 'Annual Health Camp', date: '2025-12-15', time: '09:00', location: 'Navi Mumbai Community Hall', category: 'Health Camp', desc: 'Free medical checkups, eye tests, and health consultations.', caption: 'Free Health Checkup Camp 2025', status: 'upcoming', publishStatus: 'published', photos: [placeholderImg, placeholderImg] },
+      { id: 2, title: 'Skill Development Workshop', date: '2025-11-20', time: '10:00', location: 'WE STAR Foundation Center', category: 'Skill Workshop', desc: 'Tailoring and embroidery training for women empowerment.', caption: 'Tailoring & Embroidery Training', status: 'completed', publishStatus: 'published', photos: [placeholderImg, placeholderImg, placeholderImg] },
+      { id: 3, title: 'Community Food Drive', date: '2025-12-25', time: '11:00', location: 'Navi Mumbai Slum Area', category: 'Social Welfare', desc: 'Distribution of nutritious meals and essential supplies.', caption: 'Food Distribution Drive', status: 'ongoing', publishStatus: 'published', photos: [placeholderImg] },
+      { id: 4, title: 'Annual Health Camp', date: '2026-01-10', time: '09:00', location: 'Navi Mumbai Community Hall', category: 'Health Camp', desc: 'Free medical checkups and health awareness sessions.', caption: 'Community Health & Wellness Camp', status: 'upcoming', publishStatus: 'published', photos: [placeholderImg] },
+      { id: 5, title: 'Skill Development Graduation', date: '2026-02-05', time: '14:00', location: 'WE STAR Foundation Center', category: 'Achievement', desc: 'Celebrating the graduation of our tailoring and embroidery students.', caption: 'Skill Development Graduation Ceremony', status: 'upcoming', publishStatus: 'published', photos: [placeholderImg] }
+    ],
+    moreItems: [
+      { id: 1, type: 'service', title: 'Education Support', icon: 'fa-graduation-cap', desc: 'Quality education and scholarships for underprivileged children.', duration: '', eligibility: '', admission: '', caption: 'Education Support Program', photos: [placeholderImg, placeholderImg], status: 'published' },
+      { id: 2, type: 'service', title: 'Healthcare & Medical Assistance', icon: 'fa-stethoscope', desc: 'Free medical camps and health checkups.', duration: '', eligibility: '', admission: '', caption: 'Medical Assistance Program', photos: [placeholderImg], status: 'published' },
+      { id: 3, type: 'service', title: 'Food & Essential Support', icon: 'fa-utensils', desc: 'Nutritious meals for families in need.', duration: '', eligibility: '', admission: '', caption: 'Food Distribution Drive', photos: [placeholderImg], status: 'published' },
+      { id: 4, type: 'service', title: 'Shelter & Basic Needs', icon: 'fa-home', desc: 'Safe housing support.', duration: '', eligibility: '', admission: '', caption: 'Shelter Assistance Program', photos: [placeholderImg], status: 'published' },
+      { id: 5, type: 'service', title: 'Employment Assistance', icon: 'fa-briefcase', desc: 'Job placement and career guidance.', duration: '', eligibility: '', admission: '', caption: 'Employment Support Initiative', photos: [placeholderImg], status: 'published' },
+      { id: 6, type: 'service', title: 'Skill Development', icon: 'fa-tools', desc: 'Vocational training for sustainable livelihoods.', duration: '', eligibility: '', admission: '', caption: 'Vocational Training Program', photos: [placeholderImg], status: 'published' },
+      { id: 7, type: 'service', title: 'Self-Employment Support', icon: 'fa-store', desc: 'Entrepreneurship training and micro-loan assistance.', duration: '', eligibility: '', admission: '', caption: 'Self-Employment Support', photos: [placeholderImg], status: 'published' },
+      { id: 8, type: 'service', title: 'Government Scheme Assistance', icon: 'fa-file-alt', desc: 'Help with government scheme applications.', duration: '', eligibility: '', admission: '', caption: 'Government Scheme Assistance', photos: [placeholderImg], status: 'published' },
+      { id: 9, type: 'service', title: 'Counselling & Guidance', icon: 'fa-comments', desc: 'Psychological and social counselling.', duration: '', eligibility: '', admission: '', caption: 'Counselling & Guidance Program', photos: [placeholderImg], status: 'published' },
+      { id: 10, type: 'service', title: 'Legal Awareness & Assistance', icon: 'fa-gavel', desc: 'Legal aid, awareness programs, and rights education.', duration: '', eligibility: '', admission: '', caption: 'Legal Awareness Program', photos: [placeholderImg], status: 'published' },
+      { id: 11, type: 'service', title: 'Community Development', icon: 'fa-people-arrows', desc: 'Building stronger, self-reliant communities.', duration: '', eligibility: '', admission: '', caption: 'Community Development Initiative', photos: [placeholderImg], status: 'published' },
+      { id: 12, type: 'service', title: 'Social Welfare Activities', icon: 'fa-hands-helping', desc: 'Social welfare programs and community initiatives.', duration: '', eligibility: '', admission: '', caption: 'Social Welfare Activities', photos: [placeholderImg], status: 'published' },
+      { id: 13, type: 'service', title: 'Environmental Awareness', icon: 'fa-leaf', desc: 'Tree plantation, cleanliness drives, and eco-awareness.', duration: '', eligibility: '', admission: '', caption: 'Environmental Awareness Drive', photos: [placeholderImg], status: 'published' },
+      { id: 14, type: 'service', title: 'Rural & Urban Development', icon: 'fa-city', desc: 'Development programs for rural and urban communities.', duration: '', eligibility: '', admission: '', caption: 'Rural & Urban Development', photos: [placeholderImg], status: 'published' },
+      { id: 15, type: 'service', title: 'Other Community Support', icon: 'fa-hands', desc: 'Miscellaneous support services for communities in need.', duration: '', eligibility: '', admission: '', caption: 'Community Support Services', photos: [placeholderImg], status: 'published' },
+      { id: 16, type: 'course', title: 'Aari Work', icon: 'fa-thread', desc: 'Beautiful embroidery training.', duration: '3 Months', eligibility: '10th Pass', admission: 'Open', caption: 'Aari Work Training Program', photos: [placeholderImg, placeholderImg], status: 'published' },
+      { id: 17, type: 'course', title: 'Sewing & Tailoring', icon: 'fa-cut', desc: 'Professional tailoring course.', duration: '6 Months', eligibility: '8th Pass', admission: 'Open', caption: 'Sewing & Tailoring Course', photos: [placeholderImg], status: 'published' },
+      { id: 18, type: 'course', title: 'Fashion Designing', icon: 'fa-tshirt', desc: 'Fashion design and garment construction.', duration: '6 Months', eligibility: '10th Pass', admission: 'Limited Seats', caption: 'Fashion Designing Course', photos: [placeholderImg], status: 'published' },
+      { id: 19, type: 'course', title: 'Beauty Parlour Training', icon: 'fa-spa', desc: 'Beauty and cosmetology.', duration: '3 Months', eligibility: '8th Pass', admission: 'Open', caption: 'Beauty Parlour Training', photos: [placeholderImg], status: 'published' },
+      { id: 20, type: 'course', title: 'Jewellery Making', icon: 'fa-gem', desc: 'Jewellery crafting and design.', duration: '2 Months', eligibility: '8th Pass', admission: 'Open', caption: 'Jewellery Making Course', photos: [placeholderImg], status: 'published' },
+      { id: 21, type: 'course', title: 'Nail Art', icon: 'fa-hand-sparkles', desc: 'Professional nail art training.', duration: '1 Month', eligibility: '8th Pass', admission: 'Open', caption: 'Nail Art Training', photos: [placeholderImg], status: 'published' },
+      { id: 22, type: 'course', title: 'Yoga Training', icon: 'fa-om', desc: 'Yoga and wellness training.', duration: '2 Months', eligibility: 'Open', admission: 'Open', caption: 'Yoga Training Program', photos: [placeholderImg], status: 'published' },
+      { id: 23, type: 'course', title: 'Auto Training', icon: 'fa-car', desc: 'Automobile repair and maintenance.', duration: '4 Months', eligibility: '10th Pass', admission: 'Limited Seats', caption: 'Auto Training Program', photos: [placeholderImg], status: 'published' }
+    ]
+  };
+
+  // ================= STORAGE =================
+  function getData(key) {
+    const s = localStorage.getItem('wsf_' + key);
+    return s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_DATA[key]));
+  }
+  function setData(key, val) {
+    try { localStorage.setItem('wsf_' + key, JSON.stringify(val)); }
+    catch (err) {
+      console.error('Save failed:', err);
+      alert('Storage is full. Download a backup, reduce image sizes, or connect a real database.');
+      throw err;
+    }
+  }
+
+  // ================= HERO SLIDESHOW =================
+  let heroSlideIndex = 0;
+  let heroInterval = null;
+  function renderHeroSlideshow() {
+    const savedSlides = getData('slides').filter(s => s.status === 'published' && s.img);
+    const allSlides = [];
+    const seen = new Set();
+    const add = (img, title, desc) => {
+      if (!img || img === placeholderImg || seen.has(img)) return;
+      seen.add(img);
+      allSlides.push({ img, title, desc });
+    };
+    savedSlides.forEach(s => add(s.img, s.title, s.desc));
+    add(getData('aboutImg'), 'About WE STAR FOUNDATION', getData('aboutText'));
+
+    const container = document.getElementById('heroSlideshow');
+    const dotsContainer = document.getElementById('heroDots');
+    if (!container) return;
+
+    if (allSlides.length === 0) {
+      container.innerHTML = `
+        <div class="slide active" style="opacity:1; z-index:2;">
+          <img src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Hero">
+          <div class="overlay"></div>
+          <div class="content">
+            <h1>${getData('heroTitle')}</h1>
+            <h2>TOGETHER WE CAN MAKE A DIFFERENCE</h2>
+            <div class="subhead">Empowering People | Transforming Lives | Building a Better Society</div>
+            <p class="desc">${getData('heroDesc')}</p>
+            <div class="hero-buttons">
+              <a href="#services" class="btn btn-gold">Explore Our Services <i class="fas fa-arrow-right"></i></a>
+              <a href="#events" class="btn btn-gold" style="background:white; color:var(--royal-blue); border-color:white;">Events <i class="fas fa-calendar-alt"></i></a>
+            </div>
+          </div>
+        </div>`;
+      if (dotsContainer) dotsContainer.innerHTML = '';
+      if (heroInterval) clearInterval(heroInterval);
+      return;
+    }
+
+    container.innerHTML = allSlides.map((s, i) => `
+      <div class="slide ${i === 0 ? 'active' : ''}">
+        <img src="${s.img}" alt="${s.title || 'Slide'}" loading="${i === 0 ? 'eager' : 'lazy'}">
+        <div class="overlay"></div>
+        <div class="content">
+          <h1>${s.title || getData('heroTitle')}</h1>
+          <h2>TOGETHER WE CAN MAKE A DIFFERENCE</h2>
+          <div class="subhead">Empowering People | Transforming Lives | Building a Better Society</div>
+          <p class="desc">${s.desc || getData('heroDesc')}</p>
+          <div class="hero-buttons">
+            <a href="#services" class="btn btn-gold">Explore Services <i class="fas fa-arrow-right"></i></a>
+            <a href="#events" class="btn btn-gold" style="background:white; color:var(--royal-blue); border-color:white;">Events <i class="fas fa-calendar-alt"></i></a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    if (dotsContainer) dotsContainer.innerHTML = allSlides.map((_, i) =>
+      `<span class="dot ${i === 0 ? 'active' : ''}" onclick="heroGoToSlide(${i})"></span>`
+    ).join('');
+
+    heroSlideIndex = 0;
+    if (heroInterval) clearInterval(heroInterval);
+    if (allSlides.length > 1) heroInterval = setInterval(heroNextSlide, 5000);
+  }
+  function heroGoToSlide(i) {
+    const slides = document.querySelectorAll('#heroSlideshow .slide');
+    const dots = document.querySelectorAll('#heroDots .dot');
+    if (slides.length === 0) return;
+    slides[heroSlideIndex].classList.remove('active');
+    if (dots[heroSlideIndex]) dots[heroSlideIndex].classList.remove('active');
+    heroSlideIndex = i;
+    slides[heroSlideIndex].classList.add('active');
+    if (dots[heroSlideIndex]) dots[heroSlideIndex].classList.add('active');
+  }
+  function heroNextSlide() {
+    const slides = document.querySelectorAll('#heroSlideshow .slide');
+    if (slides.length === 0) return;
+    heroGoToSlide((heroSlideIndex + 1) % slides.length);
+  }
+  function heroPrevSlide() {
+    const slides = document.querySelectorAll('#heroSlideshow .slide');
+    if (slides.length === 0) return;
+    heroGoToSlide((heroSlideIndex - 1 + slides.length) % slides.length);
+  }
+
+  // ================= RENDER PUBLIC =================
+  function renderDonationBenefits() {
+    const container = document.getElementById('donationBenefitsContainer');
+    if (!container) return;
+    const benefits = getData('donationBenefits').split('\n').filter(b => b.trim() !== '');
+    container.innerHTML = `
+      <h3>Why Donate?</h3>
+      ${benefits.map(b => `<p><i class="fas fa-check-circle"></i> ${b.trim()}</p>`).join('')}
+      <div class="donation-contact-box">
+        <h4><i class="fas fa-phone-alt"></i> Contact for Donation</h4>
+        <p><i class="fas fa-phone-alt"></i> <span>${getData('donationPhone')}</span></p>
+        <p><i class="fas fa-envelope"></i> <span>${getData('donationEmail')}</span></p>
+      </div>`;
+  }
+
+  function renderPublic() {
+    document.getElementById('siteTitle').innerText = getData('siteTitle');
+    document.getElementById('siteTagline').innerText = getData('siteTagline');
+    document.getElementById('siteLogo').src = getData('siteLogo');
+    document.getElementById('aboutText').innerHTML = `<p>${getData('aboutText')}</p>`;
+    document.getElementById('aboutImg').src = getData('aboutImg');
+    document.getElementById('missionText').innerText = getData('mission');
+    document.getElementById('visionText').innerText = getData('vision');
+    document.getElementById('contactAddress').innerText = getData('contactAddress');
+    document.getElementById('contactPhone').innerText = getData('contactPhone');
+    document.getElementById('contactPhone').href = 'tel:' + getData('contactPhone').replace(/\s/g, '');
+    document.getElementById('contactEmail').innerText = getData('contactEmail');
+    document.getElementById('contactEmail').href = 'mailto:' + getData('contactEmail');
+    document.getElementById('topPhone').innerText = getData('contactPhone');
+    document.getElementById('topEmail').innerText = getData('contactEmail');
+    document.getElementById('whatsappLink').href = 'https://wa.me/' + getData('whatsappNumber');
+    document.getElementById('footerYearName').innerText = getData('siteTitle');
+    document.getElementById('donationAppealText').innerText = getData('donationAppeal');
+    document.getElementById('donationUPI').innerText = 'UPI: ' + getData('donationUPI');
+    document.getElementById('donationQR').src = getData('donationQR');
+    document.getElementById('bankAccName').innerText = getData('bankAccName');
+    document.getElementById('bankAccNo').innerText = getData('bankAccNo');
+    document.getElementById('bankIFSC').innerText = getData('bankIFSC');
+    document.getElementById('bankName').innerText = getData('bankName');
+    renderDonationBenefits();
+    renderHeroSlideshow();
+
+    const items = getData('moreItems').filter(i => i.status === 'published');
+    const cards = items.map(item => {
+      const photo = (item.photos && item.photos.find(Boolean)) || placeholderImg;
+      return `<div class="service-card">
+        <img class="service-photo" src="${photo}" alt="${item.title}" loading="lazy">
+        <div class="content"><i class="fas ${item.icon || 'fa-star'}"></i>
+          <h4>${item.title}</h4>
+          <small>${item.type === 'course' ? 'Skill Development Course' : 'Service'}</small>
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('servicesContainer').innerHTML = items.length
+      ? cards + cards
+      : '<p style="text-align:center;padding:30px;">Services and courses will appear here.</p>';
+
+    renderPublicEvents();
+    renderMoreGrid();
+    updateStats();
+    populateInquiryDropdowns();
+    renderPublicReviews();
+  }
+
+  // ================= PUBLIC EVENTS =================
+  function renderPublicEvents() {
+    const events = getData('events').filter(e => e.publishStatus === 'published');
+    const grid = document.getElementById('publicEventsGrid');
+    if (!grid) return;
+    if (events.length === 0) { grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:40px;">No events available.</p>'; return; }
+    grid.innerHTML = events.map(e => {
+      const cover = (e.photos && e.photos[0]) || placeholderImg;
+      const statusClass = e.status === 'upcoming' ? 'upcoming' : e.status === 'ongoing' ? 'ongoing' : 'completed';
+      const statusLabel = e.status.charAt(0).toUpperCase() + e.status.slice(1);
+      return `<div class="event-card" onclick="openEventDetail(${e.id})">
+        <div class="event-cover">
+          <img src="${cover}" alt="${e.title}" loading="lazy">
+          <span class="status-badge ${statusClass}">${statusLabel}</span>
+          <span class="category-badge">${e.category}</span>
+        </div>
+        <div class="event-info">
+          <h4>${e.title}</h4>
+          <div class="event-meta">
+            <span><i class="fas fa-calendar-alt"></i> ${e.date}</span>
+            <span><i class="fas fa-clock"></i> ${e.time}</span>
+            <span><i class="fas fa-map-marker-alt"></i> ${e.location}</span>
+          </div>
+          <p>${e.desc || ''}</p>
+          <button class="view-more-btn" onclick="event.stopPropagation(); openEventDetail(${e.id})">View More <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function filterEvents(filter, btn) {
+    document.querySelectorAll('.events-filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    let events = getData('events').filter(e => e.publishStatus === 'published');
+    if (filter !== 'all') events = events.filter(e => e.status === filter);
+    const grid = document.getElementById('publicEventsGrid');
+    if (events.length === 0) { grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:40px;">No events available.</p>'; return; }
+    grid.innerHTML = events.map(e => {
+      const cover = (e.photos && e.photos[0]) || placeholderImg;
+      const statusClass = e.status === 'upcoming' ? 'upcoming' : e.status === 'ongoing' ? 'ongoing' : 'completed';
+      const statusLabel = e.status.charAt(0).toUpperCase() + e.status.slice(1);
+      return `<div class="event-card" onclick="openEventDetail(${e.id})">
+        <div class="event-cover">
+          <img src="${cover}" alt="${e.title}" loading="lazy">
+          <span class="status-badge ${statusClass}">${statusLabel}</span>
+          <span class="category-badge">${e.category}</span>
+        </div>
+        <div class="event-info">
+          <h4>${e.title}</h4>
+          <div class="event-meta">
+            <span><i class="fas fa-calendar-alt"></i> ${e.date}</span>
+            <span><i class="fas fa-clock"></i> ${e.time}</span>
+            <span><i class="fas fa-map-marker-alt"></i> ${e.location}</span>
+          </div>
+          <p>${e.desc || ''}</p>
+          <button class="view-more-btn" onclick="event.stopPropagation(); openEventDetail(${e.id})">View More <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ================= EVENT DETAIL =================
+  let currentEvent = null; let currentEventSlideIndex = 0;
+  function openEventDetail(id) {
+    const event = getData('events').find(e => e.id === id);
+    if (!event) return;
+    currentEvent = event; currentEventSlideIndex = 0;
+    document.getElementById('eventDetailTitle').innerText = event.title;
+    document.getElementById('eventDetailDate').innerText = event.date;
+    document.getElementById('eventDetailTime').innerText = event.time;
+    document.getElementById('eventDetailLocation').innerText = event.location;
+    document.getElementById('eventDetailCategory').innerText = event.category;
+    document.getElementById('eventDetailDesc').innerText = event.desc || 'No description available.';
+    updateEventSlide();
+    document.getElementById('eventDetailOverlay').classList.add('active');
+  }
+  function closeEventDetail() { document.getElementById('eventDetailOverlay').classList.remove('active'); }
+  function moveEventSlide(n) {
+    if (!currentEvent || !currentEvent.photos || currentEvent.photos.length === 0) return;
+    const len = currentEvent.photos.length;
+    currentEventSlideIndex = (currentEventSlideIndex + n + len) % len;
+    updateEventSlide();
+  }
+  function jumpEventSlide(i) { currentEventSlideIndex = i; updateEventSlide(); }
+  function updateEventSlide() {
+    const photos = currentEvent.photos || [];
+    const container = document.getElementById('eventDetailMediaContainer');
+    if (photos.length === 0) { container.innerHTML = '<p style="padding:40px; text-align:center; color:#aaa;">No media.</p>'; return; }
+    const media = photos[currentEventSlideIndex];
+    if (media.startsWith('data:video')) container.innerHTML = `<video src="${media}" controls autoplay></video>`;
+    else container.innerHTML = `<img src="${media}" alt="Event Photo">`;
+    document.getElementById('eventDetailSlideCounter').innerText = `${currentEventSlideIndex + 1} / ${photos.length}`;
+    document.getElementById('eventDetailThumbs').innerHTML = photos.map((p, i) => {
+      const isVid = p.startsWith('data:video');
+      return isVid
+        ? `<video src="${p}" class="${i === currentEventSlideIndex ? 'active' : ''}" onclick="jumpEventSlide(${i})" muted></video>`
+        : `<img src="${p}" class="${i === currentEventSlideIndex ? 'active' : ''}" onclick="jumpEventSlide(${i})">`;
+    }).join('');
+  }
+  function registerForEvent() {
+    if (!currentEvent) return;
+    const eventName = currentEvent.title;
+    const select = document.getElementById('inquiryCourseService');
+    if (select) {
+      const options = Array.from(select.options);
+      if (!options.find(o => o.value === eventName)) {
+        const newOpt = document.createElement('option');
+        newOpt.value = eventName;
+        newOpt.textContent = eventName + ' (Event)';
+        select.appendChild(newOpt);
+      }
+      select.value = eventName;
+    }
+    closeEventDetail();
+    document.getElementById('inquiryForm').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ================= MORE PAGE =================
+  function openMorePage() { document.getElementById('morePage').classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeMorePage() { document.getElementById('morePage').classList.remove('active'); document.body.style.overflow = ''; }
+  function renderMoreGrid() {
+    const items = getData('moreItems').filter(i => i.status === 'published');
+    const grid = document.getElementById('moreGrid');
+    if (!grid) return;
+    if (items.length === 0) { grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:40px;">No items available.</p>'; return; }
+    grid.innerHTML = items.map(item => {
+      const cover = (item.photos && item.photos[0]) || placeholderImg;
+      return `<div class="more-card" onclick="openDetailModal(${item.id})">
+        <div class="card-cover"><img src="${cover}" alt="${item.title}" loading="lazy"><span class="photo-count" style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:20px;font-size:0.75rem;">${item.photos ? item.photos.length : 0} photos</span></div>
+        <div class="card-body">
+          <span class="tag">${item.type === 'service' ? 'Service' : 'Skill Course'}</span>
+          <h3>${item.title}</h3><p>${item.desc || ''}</p>
+          <div class="card-actions">
+            <button style="background:var(--royal-blue);color:white;" onclick="event.stopPropagation(); openDetailModal(${item.id})">View More</button>
+            <button style="background:var(--gold);color:var(--royal-blue);" onclick="event.stopPropagation(); enquireItem('${item.title}')">Enquire</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function filterMoreItems(type, btn) {
+    document.querySelectorAll('.more-filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    let items = getData('moreItems').filter(i => i.status === 'published');
+    if (type !== 'all') items = items.filter(i => i.type === type);
+    const grid = document.getElementById('moreGrid');
+    if (items.length === 0) { grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:40px;">No items available.</p>'; return; }
+    grid.innerHTML = items.map(item => {
+      const cover = (item.photos && item.photos[0]) || placeholderImg;
+      return `<div class="more-card" onclick="openDetailModal(${item.id})">
+        <div class="card-cover"><img src="${cover}" alt="${item.title}" loading="lazy"><span class="photo-count" style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:20px;font-size:0.75rem;">${item.photos ? item.photos.length : 0} photos</span></div>
+        <div class="card-body">
+          <span class="tag">${item.type === 'service' ? 'Service' : 'Skill Course'}</span>
+          <h3>${item.title}</h3><p>${item.desc || ''}</p>
+          <div class="card-actions">
+            <button style="background:var(--royal-blue);color:white;" onclick="event.stopPropagation(); openDetailModal(${item.id})">View More</button>
+            <button style="background:var(--gold);color:var(--royal-blue);" onclick="event.stopPropagation(); enquireItem('${item.title}')">Enquire</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ================= DETAIL MODAL =================
+  let currentDetailItem = null; let currentDetailSlideIndex = 0;
+  function openDetailModal(id) {
+    const item = getData('moreItems').find(i => i.id === id);
+    if (!item) return;
+    currentDetailItem = item; currentDetailSlideIndex = 0;
+    document.getElementById('detailModalTitle').innerText = item.title;
+    document.getElementById('detailModalTag').innerText = item.type === 'service' ? 'Service' : 'Skill Course';
+    document.getElementById('detailModalDesc').innerText = item.desc || 'No description available.';
+    let infoHtml = '';
+    if (item.type === 'course') {
+      infoHtml = `<div class="detail-info-row"><strong>Duration:</strong> <span>${item.duration || 'N/A'}</span></div><div class="detail-info-row"><strong>Eligibility:</strong> <span>${item.eligibility || 'N/A'}</span></div><div class="detail-info-row"><strong>Admission:</strong> <span>${item.admission || 'N/A'}</span></div><div class="detail-info-row"><strong>Location:</strong> <span>Navi Mumbai</span></div>`;
+    } else {
+      infoHtml = `<div class="detail-info-row"><strong>Type:</strong> <span>Community Service</span></div>`;
+    }
+    document.getElementById('detailModalInfoRows').innerHTML = infoHtml;
+    const photos = item.photos || [];
+    if (photos.length > 0) {
+      document.getElementById('detailModalGallerySection').style.display = 'block';
+      document.getElementById('detailModalSlideImg').src = photos[0];
+      document.getElementById('detailModalSlideCounter').innerText = `1 / ${photos.length}`;
+      document.getElementById('detailModalThumbs').innerHTML = photos.map((p, i) => `<img src="${p}" class="${i === 0 ? 'active' : ''}" onclick="jumpDetailModalSlide(${i})">`).join('');
+    } else {
+      document.getElementById('detailModalGallerySection').style.display = 'none';
+    }
+    document.getElementById('detailModalOverlay').classList.add('active');
+  }
+  function closeDetailModal() { document.getElementById('detailModalOverlay').classList.remove('active'); }
+  function moveDetailModalSlide(n) {
+    if (!currentDetailItem || !currentDetailItem.photos || currentDetailItem.photos.length === 0) return;
+    const len = currentDetailItem.photos.length;
+    currentDetailSlideIndex = (currentDetailSlideIndex + n + len) % len;
+    updateDetailModalSlide();
+  }
+  function jumpDetailModalSlide(i) { currentDetailSlideIndex = i; updateDetailModalSlide(); }
+  function updateDetailModalSlide() {
+    const photos = currentDetailItem.photos;
+    document.getElementById('detailModalSlideImg').src = photos[currentDetailSlideIndex];
+    document.getElementById('detailModalSlideCounter').innerText = `${currentDetailSlideIndex + 1} / ${photos.length}`;
+    document.querySelectorAll('#detailModalThumbs img').forEach((t, i) => t.classList.toggle('active', i === currentDetailSlideIndex));
+  }
+  function enquireItem(title) { window.open(`https://wa.me/${getData('whatsappNumber')}?text=Hi, I want to enquire about ${title}.`, '_blank'); }
+  function detailModalEnquire() { if (currentDetailItem) enquireItem(currentDetailItem.title); }
+  function detailModalCall() { window.open(`tel:${getData('contactPhone')}`, '_self'); }
+
+  // ================= INQUIRY =================
+  function populateInquiryDropdowns() {
+    const items = getData('moreItems').filter(i => i.status === 'published');
+    const options = items.map(i => `<option value="${i.title}">${i.title} (${i.type === 'service' ? 'Service' : 'Course'})</option>`).join('');
+    const homeSelect = document.getElementById('inquiryCourseService');
+    if (homeSelect) homeSelect.innerHTML = '<option value="">-- Select Course or Service --</option>' + options;
+  }
+  function handleInquirySubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const fd = new FormData(form);
+    const data = {
+      id: Date.now(), date: new Date().toLocaleString(),
+      fullName: fd.get('fullName'), mobile: fd.get('mobile'),
+      whatsapp: fd.get('whatsapp') || '', email: fd.get('email') || '',
+      city: fd.get('city'), inquiryType: fd.get('inquiryType') || 'General Inquiry',
+      courseService: fd.get('courseService') || 'N/A', message: fd.get('message') || '',
+      contactMethod: fd.get('contactMethod'), status: 'New'
+    };
+    const inquiries = JSON.parse(localStorage.getItem('wsf_inquiries') || '[]');
+    inquiries.unshift(data);
+    localStorage.setItem('wsf_inquiries', JSON.stringify(inquiries));
+    const successMsg = form.parentElement.querySelector('.inquiry-success-message') || form.querySelector('.inquiry-success-message');
+    if (successMsg) { successMsg.style.display = 'block'; successMsg.innerText = 'Thank you! Your inquiry has been submitted successfully.'; }
+    form.reset();
+    updateStats();
+    logActivity(`New inquiry from ${data.fullName}.`);
+  }
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const msgs = JSON.parse(localStorage.getItem('wsf_messages') || '[]');
+    msgs.push({ cName: f.querySelector('input[type=text]').value, cEmail: f.querySelector('input[type=email]').value, cMessage: f.querySelector('textarea').value, date: new Date().toLocaleDateString() });
+    localStorage.setItem('wsf_messages', JSON.stringify(msgs));
+    alert('Message sent!');
+    f.reset();
+  });
+
+  // ================= VOLUNTEER REGISTRATION =================
+  document.getElementById('volunteerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const vol = {
+      fullName: f.fullName.value,
+      email: f.email.value,
+      mobile: f.mobile.value,
+      interest: f.interest.value,
+      message: f.message.value,
+      date: new Date().toLocaleDateString()
+    };
+    const vols = JSON.parse(localStorage.getItem('wsf_volunteers') || '[]');
+    vols.unshift(vol);
+    localStorage.setItem('wsf_volunteers', JSON.stringify(vols));
+    alert('Thank you for registering! Our team will contact you shortly.');
+    f.reset();
+    updateStats();
+    logActivity(`New volunteer registration: ${vol.fullName} (${vol.interest})`);
+  });
+
+  // ================= RATINGS & REVIEWS =================
+  function getReviews() { return JSON.parse(localStorage.getItem('wsf_reviews') || '[]'); }
+  function setReviews(list) { localStorage.setItem('wsf_reviews', JSON.stringify(list)); }
+
+  function renderPublicReviews() {
+    const reviews = getReviews().filter(r => r.approved);
+    const avg = reviews.length ? (reviews.reduce((s, r) => s + r.score, 0) / reviews.length).toFixed(1) : '0.0';
+    const avgEl = document.getElementById('ratingAverage');
+    const countEl = document.getElementById('ratingCount');
+    const starsEl = document.getElementById('ratingStars');
+    const listEl = document.getElementById('publicReviews');
+    if (avgEl) avgEl.innerText = `${avg} / 5`;
+    if (countEl) countEl.innerText = `${reviews.length} review${reviews.length === 1 ? '' : 's'}`;
+    if (starsEl) {
+      const full = Math.round(parseFloat(avg));
+      starsEl.innerText = '★'.repeat(full) + '☆'.repeat(5 - full);
+    }
+    if (listEl) {
+      listEl.innerHTML = reviews.length
+        ? reviews.slice(0, 10).map(r => `
+          <div class="review-item">
+            <strong>${r.name}</strong>
+            <div class="stars">${'★'.repeat(r.score)}${'☆'.repeat(5 - r.score)}</div>
+            <p>${r.text || ''}</p>
+            <small style="color:#888;">${r.date}</small>
+          </div>`).join('')
+        : '<p style="color:#888;">No reviews yet.</p>';
+    }
+  }
+
+  document.getElementById('publicRatingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const score = parseInt(f.ratingScore.value, 10);
+    const name = f.reviewName.value.trim();
+    const text = f.reviewText.value.trim();
+    if (!name || !score) return;
+    const reviews = getReviews();
+    reviews.unshift({
+      id: Date.now(), name, score, text, date: new Date().toLocaleDateString(), approved: false
+    });
+    setReviews(reviews);
+    document.getElementById('ratingSubmitMessage').innerText = 'Thank you! Your review has been submitted for approval.';
+    f.reset();
+    logActivity(`New review submitted by ${name}.`);
+  });
+
+  function renderAdminReviews() {
+    const reviews = getReviews();
+    const container = document.getElementById('adminReviewsList');
+    if (!container) return;
+    if (reviews.length === 0) { container.innerHTML = '<p>No reviews yet.</p>'; return; }
+    container.innerHTML = reviews.map(r => `
+      <div class="admin-list-item">
+        <div class="info">
+          <strong>${r.name} <span style="color:var(--gold);">${'★'.repeat(r.score)}</span></strong>
+          <small>${r.text || '(no text)'}</small>
+          <small>${r.date} — <span class="status-badge ${r.approved ? 'status-published' : 'status-draft'}">${r.approved ? 'Approved' : 'Pending'}</span></small>
+        </div>
+        <div class="actions">
+          ${r.approved
+            ? `<button onclick="unapproveReview(${r.id})" style="background:#f39c12;color:white;">Unapprove</button>`
+            : `<button onclick="approveReview(${r.id})" style="background:var(--success);color:white;">Approve</button>`}
+          <button onclick="deleteReview(${r.id})" style="background:var(--danger);color:white;">Delete</button>
+        </div>
+      </div>`).join('');
+  }
+  window.approveReview = (id) => {
+    const reviews = getReviews();
+    const r = reviews.find(x => x.id === id);
+    if (r) { r.approved = true; setReviews(reviews); renderAdminReviews(); renderPublicReviews(); }
+  };
+  window.unapproveReview = (id) => {
+    const reviews = getReviews();
+    const r = reviews.find(x => x.id === id);
+    if (r) { r.approved = false; setReviews(reviews); renderAdminReviews(); renderPublicReviews(); }
+  };
+  window.deleteReview = (id) => {
+    if (!confirm('Delete this review?')) return;
+    setReviews(getReviews().filter(x => x.id !== id));
+    renderAdminReviews();
+    renderPublicReviews();
+  };
+
+  // ================= ADMIN AUTH =================
+  const ADMIN_USER = 'admin'; const ADMIN_PASS = 'wsf2026';
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    if (document.getElementById('loginUser').value === ADMIN_USER && document.getElementById('loginPass').value === ADMIN_PASS) {
+      sessionStorage.setItem('wsf_logged_in', 'true');
+      document.getElementById('loginOverlay').style.display = 'none';
+      openAdminPanel();
+      document.getElementById('loginError').style.display = 'none';
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  });
+  function openAdminPanel() {
+    document.getElementById('adminOverlay').classList.add('active');
+    loadAdminForms(); renderAdminSlides(); renderAdminMoreItems(); renderAdminEvents();
+    renderAdminInquiries(); renderAdminVolunteers(); renderAdminReviews(); updateStats(); renderActivityLog();
+  }
+  document.getElementById('adminCloseBtn').addEventListener('click', () => document.getElementById('adminOverlay').classList.remove('active'));
+  function previewSite() { document.getElementById('adminOverlay').classList.remove('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function updateStats() {
+    document.getElementById('statEvents').innerText = getData('events').length;
+    document.getElementById('statVolunteers').innerText = JSON.parse(localStorage.getItem('wsf_volunteers') || '[]').length;
+    document.getElementById('statInquiries').innerText = JSON.parse(localStorage.getItem('wsf_inquiries') || '[]').length;
+    document.getElementById('adminTotalViews').innerText = getViewCount();
+    renderViewCount();
+  }
+  function loadAdminForms() {
+    document.getElementById('editSiteTitle').value = getData('siteTitle');
+    document.getElementById('editSiteTagline').value = getData('siteTagline');
+    document.getElementById('editHeroTitle').value = getData('heroTitle');
+    document.getElementById('editHeroDesc').value = getData('heroDesc');
+    document.getElementById('editAboutText').value = getData('aboutText');
+    document.getElementById('currentAboutImgPreview').src = getData('aboutImg');
+    document.getElementById('editMission').value = getData('mission');
+    document.getElementById('editVision').value = getData('vision');
+    document.getElementById('editContactAddress').value = getData('contactAddress');
+    document.getElementById('editContactPhone').value = getData('contactPhone');
+    document.getElementById('editContactEmail').value = getData('contactEmail');
+    document.getElementById('editWhatsappNumber').value = getData('whatsappNumber');
+    document.getElementById('editDonationAppeal').value = getData('donationAppeal');
+    document.getElementById('editDonationUPI').value = getData('donationUPI');
+    document.getElementById('editDonationBenefits').value = getData('donationBenefits');
+    document.getElementById('currentQRPreview').src = getData('donationQR');
+    document.getElementById('editBankAccName').value = getData('bankAccName');
+    document.getElementById('editBankAccNo').value = getData('bankAccNo');
+    document.getElementById('editBankIFSC').value = getData('bankIFSC');
+    document.getElementById('editBankName').value = getData('bankName');
+    document.getElementById('currentLogoPreview').src = getData('siteLogo');
+    const cats = getData('eventCategories');
+    document.getElementById('newEventCategory').innerHTML = cats.map(c => `<option>${c}</option>`).join('');
+  }
+
+  // ================= SAVE FUNCTIONS =================
+  function saveIdentity() {
+    setData('siteTitle', document.getElementById('editSiteTitle').value);
+    setData('siteTagline', document.getElementById('editSiteTagline').value);
+    renderPublic(); alert('Identity saved!');
+  }
+  function saveHomeContent() {
+    setData('heroTitle', document.getElementById('editHeroTitle').value);
+    setData('heroDesc', document.getElementById('editHeroDesc').value);
+    renderPublic(); alert('Home content saved!');
+  }
+  function saveAbout() {
+    setData('aboutText', document.getElementById('editAboutText').value);
+    setData('mission', document.getElementById('editMission').value);
+    setData('vision', document.getElementById('editVision').value);
+    renderPublic(); alert('About / Mission / Vision saved!');
+  }
+  function saveAboutImage() {
+    if (!tempAboutImg) return alert('Upload an image first.');
+    setData('aboutImg', tempAboutImg);
+    renderPublic(); loadAdminForms();
+    document.getElementById('aboutImgPreview').innerHTML = '';
+    tempAboutImg = null;
+    alert('About image updated!');
+  }
+  function saveContact() {
+    setData('contactAddress', document.getElementById('editContactAddress').value);
+    setData('contactPhone', document.getElementById('editContactPhone').value);
+    setData('contactEmail', document.getElementById('editContactEmail').value);
+    setData('whatsappNumber', document.getElementById('editWhatsappNumber').value);
+    renderPublic(); alert('Contact saved!');
+  }
+  function saveDonation() {
+    setData('donationAppeal', document.getElementById('editDonationAppeal').value);
+    setData('donationUPI', document.getElementById('editDonationUPI').value);
+    if (tempQRImage) { setData('donationQR', tempQRImage); tempQRImage = null; document.getElementById('qrPreview').innerHTML = ''; }
+    setData('donationBenefits', document.getElementById('editDonationBenefits').value);
+    setData('bankAccName', document.getElementById('editBankAccName').value);
+    setData('bankAccNo', document.getElementById('editBankAccNo').value);
+    setData('bankIFSC', document.getElementById('editBankIFSC').value);
+    setData('bankName', document.getElementById('editBankName').value);
+    renderPublic(); alert('Donation details saved!');
+  }
+  function saveLogo() {
+    if (!tempLogoImage) return alert('Upload a logo first.');
+    setData('siteLogo', tempLogoImage); renderPublic();
+    document.getElementById('logoPreview').innerHTML = ''; tempLogoImage = null;
+    alert('Logo updated!');
+  }
+  function saveAll() {
+    setData('siteTitle', document.getElementById('editSiteTitle').value);
+    setData('siteTagline', document.getElementById('editSiteTagline').value);
+    setData('heroTitle', document.getElementById('editHeroTitle').value);
+    setData('heroDesc', document.getElementById('editHeroDesc').value);
+    setData('aboutText', document.getElementById('editAboutText').value);
+    setData('mission', document.getElementById('editMission').value);
+    setData('vision', document.getElementById('editVision').value);
+    setData('contactAddress', document.getElementById('editContactAddress').value);
+    setData('contactPhone', document.getElementById('editContactPhone').value);
+    setData('contactEmail', document.getElementById('editContactEmail').value);
+    setData('whatsappNumber', document.getElementById('editWhatsappNumber').value);
+    setData('donationAppeal', document.getElementById('editDonationAppeal').value);
+    setData('donationUPI', document.getElementById('editDonationUPI').value);
+    setData('donationBenefits', document.getElementById('editDonationBenefits').value);
+    setData('bankAccName', document.getElementById('editBankAccName').value);
+    setData('bankAccNo', document.getElementById('editBankAccNo').value);
+    setData('bankIFSC', document.getElementById('editBankIFSC').value);
+    setData('bankName', document.getElementById('editBankName').value);
+    if (tempQRImage) { setData('donationQR', tempQRImage); tempQRImage = null; }
+    renderPublic(); loadAdminForms();
+    logActivity('Saved all website text and donation settings');
+    alert('All changes saved in this browser.');
+  }
+
+  // ================= UPLOAD HELPERS =================
+  function compressUpload(file, callback) {
+    if (!file || (!file.type.startsWith('image/') && !file.type.startsWith('video/'))) {
+      alert('Please choose a valid image or video.');
+      return;
+    }
+    if (file.type.startsWith('video/')) {
+      if (file.size > 8 * 1024 * 1024) { alert('Video exceeds 8 MB. Choose a smaller file.'); return; }
+      const reader = new FileReader();
+      reader.onload = e => callback(e.target.result);
+      reader.readAsDataURL(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => alert('Could not read image.');
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = () => alert('Invalid image.');
+      img.onload = () => {
+        const maxSide = 1600;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        callback(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setupUploadZone(zoneId, inputId, previewId, callback) {
+    const zone = document.getElementById(zoneId);
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+    if (!input || !preview) return;
+
+    function handle(files) {
+      Array.from(files || []).forEach(file => compressUpload(file, dataUrl => {
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+        const media = dataUrl.startsWith('data:video') ? document.createElement('video') : document.createElement('img');
+        media.src = dataUrl;
+        if (media.tagName === 'VIDEO') media.muted = true;
+        const remove = document.createElement('button');
+        remove.type = 'button'; remove.textContent = '×'; remove.title = 'Remove';
+        remove.addEventListener('click', () => {
+          item.remove();
+          if (callback) callback(null, true, dataUrl);
+        });
+        item.append(media, remove);
+        preview.appendChild(item);
+        if (callback) callback(dataUrl, false);
+      }));
+      input.value = '';
+    }
+
+    input.addEventListener('change', e => handle(e.target.files));
+    if (zone) {
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); handle(e.dataTransfer.files); });
+    }
+  }
+
+  let tempLogoImage = null;
+  let tempQRImage = null;
+  let tempAboutImg = null;
+  let tempSlideImage = null;
+  let tempEventMedia = [];
+  let tempItemPhotos = [];
+
+  setupUploadZone('logoUploadZone', 'logoFileInput', 'logoPreview', (d, removed) => { if (!removed) tempLogoImage = d; });
+  setupUploadZone('qrUploadZone', 'qrFileInput', 'qrPreview', (d, removed) => { if (!removed) tempQRImage = d; });
+  setupUploadZone('aboutImgUploadZone', 'aboutImgFileInput', 'aboutImgPreview', (d, removed) => { if (!removed) tempAboutImg = d; });
+  setupUploadZone('slideUploadZone', 'slideFileInput', 'slidePreview', (d, removed) => { if (!removed) tempSlideImage = d; });
+  setupUploadZone('eventMediaUploadZone', 'eventMediaInput', 'eventMediaPreview', (d, removed, dataUrl) => {
+    if (removed) tempEventMedia = tempEventMedia.filter(x => x !== dataUrl);
+    else tempEventMedia.push(d);
+  });
+  setupUploadZone('itemPhotoUploadZone', 'itemPhotoInput', 'itemPhotoPreview', (d, removed, dataUrl) => {
+    if (removed) tempItemPhotos = tempItemPhotos.filter(x => x !== dataUrl);
+    else tempItemPhotos.push(d);
+  });
+
+  // ================= SLIDES CRUD =================
+  function renderAdminSlides() {
+    const slides = getData('slides');
+    document.getElementById('adminSlideList').innerHTML = slides.map(s => `
+      <div class="admin-list-item">
+        <div class="info"><strong>${s.title}</strong><small>${s.caption || ''} | <span class="status-badge ${s.status === 'published' ? 'status-published' : 'status-draft'}">${s.status}</span></small></div>
+        <div class="actions">
+          ${s.status === 'draft'
+            ? `<button onclick="toggleSlideStatus(${s.id}, 'published')" style="background:var(--success);color:white;">Publish</button>`
+            : `<button onclick="toggleSlideStatus(${s.id}, 'draft')" style="background:#f39c12;color:white;">Unpublish</button>`}
+          <button onclick="deleteSlide(${s.id})" style="background:var(--danger);color:white;">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p>No slides.</p>';
+  }
+  function addSlide() {
+    const title = document.getElementById('slideTitle').value.trim();
+    if (!title) return alert('Enter slide title');
+    if (!tempSlideImage) return alert('Upload a slide image');
+    const slides = getData('slides');
+    slides.push({
+      id: Date.now(), title, img: tempSlideImage,
+      desc: document.getElementById('slideDesc').value,
+      caption: document.getElementById('slideCaption').value,
+      status: document.getElementById('slideStatus').value
+    });
+    setData('slides', slides); renderPublic(); renderAdminSlides();
+    document.getElementById('slideTitle').value = '';
+    document.getElementById('slideDesc').value = '';
+    document.getElementById('slideCaption').value = '';
+    document.getElementById('slidePreview').innerHTML = '';
+    tempSlideImage = null;
+    alert('Slide added!');
+  }
+  window.deleteSlide = (id) => { if (confirm('Delete slide?')) { setData('slides', getData('slides').filter(s => s.id !== id)); renderPublic(); renderAdminSlides(); } };
+  window.toggleSlideStatus = (id, status) => { const slides = getData('slides'); const s = slides.find(x => x.id === id); if (s) { s.status = status; setData('slides', slides); renderPublic(); renderAdminSlides(); } };
+
+  // ================= MORE ITEMS CRUD =================
+  function addMoreItem() {
+    const title = document.getElementById('newItemTitle').value.trim();
+    if (!title) return alert('Enter title');
+    const items = getData('moreItems');
+    items.push({
+      id: Date.now(),
+      type: document.getElementById('newItemType').value,
+      title,
+      icon: document.getElementById('newItemIcon').value.trim() || 'fa-star',
+      desc: document.getElementById('newItemDesc').value,
+      duration: document.getElementById('newItemDuration').value,
+      eligibility: document.getElementById('newItemEligibility').value,
+      admission: document.getElementById('newItemAdmission').value,
+      caption: document.getElementById('newItemCaption').value,
+      photos: tempItemPhotos.length > 0 ? [...tempItemPhotos] : [placeholderImg],
+      status: document.getElementById('newItemStatus').value
+    });
+    setData('moreItems', items); renderPublic(); renderAdminMoreItems();
+    document.getElementById('newItemTitle').value = '';
+    document.getElementById('newItemIcon').value = '';
+    document.getElementById('newItemDesc').value = '';
+    document.getElementById('newItemDuration').value = '';
+    document.getElementById('newItemEligibility').value = '';
+    document.getElementById('newItemCaption').value = '';
+    document.getElementById('itemPhotoPreview').innerHTML = '';
+    tempItemPhotos = [];
+    alert('Item added!');
+  }
+  function renderAdminMoreItems() {
+    const items = getData('moreItems');
+    document.getElementById('adminMoreItemsList').innerHTML = items.map(item => `
+      <div class="admin-list-item">
+        <div class="info"><strong>${item.title}</strong><small>${item.type} | ${item.caption || ''} | ${item.photos ? item.photos.length : 0} photos | <span class="status-badge ${item.status === 'published' ? 'status-published' : 'status-draft'}">${item.status}</span></small></div>
+        <div class="actions">
+          <button onclick="deleteMoreItem(${item.id})" style="background:var(--danger);color:white;">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p>No items.</p>';
+  }
+  window.deleteMoreItem = (id) => { if (!confirm('Delete item?')) return; setData('moreItems', getData('moreItems').filter(i => i.id !== id)); renderPublic(); renderAdminMoreItems(); };
+
+  // ================= EVENTS CRUD =================
+  function addEvent() {
+    const title = document.getElementById('newEventTitle').value.trim();
+    if (!title) return alert('Enter event title');
+    const events = getData('events');
+    events.push({
+      id: Date.now(), title,
+      date: document.getElementById('newEventDate').value,
+      time: document.getElementById('newEventTime').value,
+      location: document.getElementById('newEventLocation').value,
+      category: document.getElementById('newEventCategory').value,
+      desc: document.getElementById('newEventDesc').value,
+      caption: document.getElementById('newEventCaption').value,
+      status: document.getElementById('newEventStatus').value,
+      publishStatus: document.getElementById('newEventPublishStatus').value,
+      photos: tempEventMedia.length > 0 ? [...tempEventMedia] : [placeholderImg]
+    });
+    setData('events', events); renderPublic(); renderAdminEvents(); updateStats();
+    document.getElementById('newEventTitle').value = '';
+    document.getElementById('newEventDate').value = '';
+    document.getElementById('newEventTime').value = '';
+    document.getElementById('newEventLocation').value = '';
+    document.getElementById('newEventDesc').value = '';
+    document.getElementById('newEventCaption').value = '';
+    document.getElementById('eventMediaPreview').innerHTML = '';
+    tempEventMedia = [];
+    alert('Event created!');
+  }
+  function renderAdminEvents() {
+    const events = getData('events');
+    document.getElementById('adminEventList').innerHTML = events.map(e => `
+      <div class="admin-list-item">
+        <div class="info"><strong>${e.title}</strong><small>${e.date} | ${e.category} | ${e.caption || ''} | <span class="status-badge ${e.publishStatus === 'published' ? 'status-published' : 'status-draft'}">${e.publishStatus}</span></small></div>
+        <div class="actions">
+          ${e.publishStatus === 'draft'
+            ? `<button onclick="toggleEventPublishStatus(${e.id}, 'published')" style="background:var(--success);color:white;">Publish</button>`
+            : `<button onclick="toggleEventPublishStatus(${e.id}, 'draft')" style="background:#f39c12;color:white;">Unpublish</button>`}
+          <button onclick="deleteEvent(${e.id})" style="background:var(--danger);color:white;">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p>No events.</p>';
+  }
+  window.toggleEventPublishStatus = (id, status) => {
+    const events = getData('events'); const e = events.find(x => x.id === id);
+    if (e) { e.publishStatus = status; setData('events', events); renderPublic(); renderAdminEvents(); }
+  };
+  window.deleteEvent = (id) => { if (!confirm('Delete event?')) return; setData('events', getData('events').filter(x => x.id !== id)); renderPublic(); renderAdminEvents(); updateStats(); };
+  function addEventCategory() {
+    const name = document.getElementById('newEventCategoryName').value.trim();
+    if (!name) return alert('Enter category name');
+    const cats = getData('eventCategories'); cats.push(name); setData('eventCategories', cats);
+    loadAdminForms(); document.getElementById('newEventCategoryName').value = '';
+    alert('Category added!');
+  }
+
+  // ================= INQUIRIES & VOLUNTEERS =================
+  function renderAdminInquiries() {
+    const inquiries = JSON.parse(localStorage.getItem('wsf_inquiries') || '[]');
+    document.getElementById('inquiriesTableBody').innerHTML = inquiries.length === 0
+      ? '<tr><td colspan="7" style="text-align:center;">No inquiries.</td></tr>'
+      : inquiries.map(inq => `
+        <tr>
+          <td>${inq.date}</td><td>${inq.fullName}</td>
+          <td><a href="tel:${inq.mobile}" style="color:var(--royal-blue);">${inq.mobile}</a></td>
+          <td>${inq.inquiryType}</td><td>${inq.courseService || 'N/A'}</td>
+          <td>
+            <select class="status-select" onchange="updateInquiryStatus(${inq.id}, this.value)">
+              <option ${inq.status === 'New' ? 'selected' : ''}>New</option>
+              <option ${inq.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+              <option ${inq.status === 'Follow-up Required' ? 'selected' : ''}>Follow-up Required</option>
+              <option ${inq.status === 'Completed' ? 'selected' : ''}>Completed</option>
+            </select>
+          </td>
+          <td><button class="btn-del" onclick="deleteInquiry(${inq.id})">Delete</button></td>
+        </tr>`).join('');
+  }
+  window.updateInquiryStatus = (id, status) => {
+    const inquiries = JSON.parse(localStorage.getItem('wsf_inquiries') || '[]');
+    const inq = inquiries.find(i => i.id === id);
+    if (inq) { inq.status = status; localStorage.setItem('wsf_inquiries', JSON.stringify(inquiries)); }
+  };
+  window.deleteInquiry = (id) => {
+    if (!confirm('Delete inquiry?')) return;
+    const inquiries = JSON.parse(localStorage.getItem('wsf_inquiries') || '[]');
+    localStorage.setItem('wsf_inquiries', JSON.stringify(inquiries.filter(i => i.id !== id)));
+    renderAdminInquiries(); updateStats();
+  };
+  function exportInquiriesCSV() {
+    const inquiries = JSON.parse(localStorage.getItem('wsf_inquiries') || '[]');
+    if (inquiries.length === 0) return alert('No inquiries.');
+    let csv = 'Date,Name,Mobile,Type,Course/Service,Status\n';
+    inquiries.forEach(i => { csv += `"${i.date}","${i.fullName}","${i.mobile}","${i.inquiryType}","${i.courseService || ''}","${i.status}"\n`; });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'inquiries.csv'; a.click();
+  }
+  function renderAdminVolunteers() {
+    const vols = JSON.parse(localStorage.getItem('wsf_volunteers') || '[]');
+    document.getElementById('volunteersTableBody').innerHTML = vols.length === 0
+      ? '<tr><td colspan="7" style="text-align:center;">No volunteers.</td></tr>'
+      : vols.map((v, i) => `<tr><td>${i + 1}</td><td>${v.fullName}</td><td>${v.email}</td><td>${v.mobile}</td><td>${v.interest}</td><td>${v.date || 'N/A'}</td><td><button class="btn-del" onclick="deleteVolunteer(${i})">Delete</button></td></tr>`).join('');
+  }
+  function exportVolunteersCSV() {
+    const vols = JSON.parse(localStorage.getItem('wsf_volunteers') || '[]');
+    if (vols.length === 0) return alert('No volunteers.');
+    let csv = 'Name,Email,Mobile,Interest,Date\n';
+    vols.forEach(v => { csv += `"${v.fullName}","${v.email}","${v.mobile}","${v.interest}","${v.date || 'N/A'}"\n`; });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'volunteers.csv'; a.click();
+  }
+  window.deleteVolunteer = (i) => {
+    if (!confirm('Delete?')) return;
+    const vols = JSON.parse(localStorage.getItem('wsf_volunteers') || '[]');
+    vols.splice(i, 1);
+    localStorage.setItem('wsf_volunteers', JSON.stringify(vols));
+    renderAdminVolunteers(); updateStats();
+  };
+
+  // ================= BACKUP =================
+  function downloadBackup() {
+    const b = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith('wsf_')) b[k] = localStorage.getItem(k);
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 2)], { type: 'application/json' }));
+    a.download = 'wsf_backup.json'; a.click();
+  }
+  function restoreBackup() {
+    const f = document.getElementById('restoreFileInput').files[0];
+    if (!f) return alert('Select a backup file first.');
+    const r = new FileReader();
+    r.onload = (e) => {
+      try {
+        const b = JSON.parse(e.target.result);
+        Object.keys(b).forEach(k => localStorage.setItem(k, b[k]));
+        renderPublic(); openAdminPanel();
+        alert('Backup restored!');
+      } catch (err) { alert('Invalid backup file.'); }
+    };
+    r.readAsText(f);
+  }
+
+  // ================= INIT =================
+  document.addEventListener('DOMContentLoaded', () => {
+    incrementViewCount();
+    renderPublic();
+    renderViewCount();
+    renderAdminReviews();
+
+    const publicForm = document.getElementById('publicInquiryForm');
+    if (publicForm) publicForm.addEventListener('submit', handleInquirySubmit);
+
+    if (getData('moreItems').length === 0) { setData('moreItems', DEFAULT_DATA.moreItems); renderPublic(); }
+    if (getData('events').length === 0) { setData('events', DEFAULT_DATA.events); renderPublic(); }
+    if (getData('slides').length === 0) { setData('slides', DEFAULT_DATA.slides); renderPublic(); }
+  });
+</script>
+</body>
+</html>
